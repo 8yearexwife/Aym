@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aym Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+    <script src="profile.js" defer></script>
+    <link rel="stylesheet" href="settings.css">
+    <script src="settings.js" defer></script>
+    <link rel="stylesheet" href="inventory.css">
+
+</head>
+<body>
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+    <a class="logo" href="aymboard.html">
+        aym<span class="logo-dot"></span>
+    </a>
+
+    <a class="back" href="aymboard.html">
+        ← Dashboard
+    </a>
+
+</header>
+
+<main class="profile">
+
+    <!-- PROFILE HEADER -->
+
+    <section class="identity">
+
+        <div class="banner">
+            <div class="banner-target"></div>
+        </div>
+        <!-- Equipped Marquee -->
+        <div class="profile-marquee"
+            id="profile-marquee"
+            role="img"
+            hidden>
+        </div>
+
+        <div class="profile-info">
+
+            <div class="avatar">U</div>
+
+            <div class="profile-actions">
+
+                <button
+                    id="friend-button"
+                    class="primary"
+                    type="button">
+
+                    + Add friend
+
+                </button>
+
+                <button
+                    id="edit-profile-button"
+                    class="primary"
+                    type="button"
+                    hidden>
+
+                    Edit profile
+
+                </button>
+
+            </div>
+
+            <h1>Username</h1>
+
+            <p class="handle">@username</p>
+
+            <p class="bio"></p>
+
+            <p class="meta">
+
+                <span id="friend-count" hidden>
+                    · 0 friends
+                </span>
+
+            </p>
+
+            <p id="friend-status"
+               class="sr-only"
+               role="status">
+            </p>
+
+        </div>
+
+        <!-- PROFILE TABS -->
+
+        <div class="tabs"
+             role="tablist"
+             aria-label="Profile sections">
+
+            <button
+                role="tab"
+                id="tab-ayms"
+                aria-controls="panel-ayms"
+                aria-selected="true"
+                type="button">
+
+                Ayms
+                <span class="tab-count">0</span>
+
+            </button>
+
+            <button
+                role="tab"
+                id="tab-groups"
+                aria-controls="panel-groups"
+                aria-selected="false"
+                tabindex="-1"
+                type="button">
+
+                Groups
+
+            </button>
+
+            <button
+                role="tab"
+                id="tab-friends"
+                aria-controls="panel-friends"
+                aria-selected="false"
+                tabindex="-1"
+                type="button">
+
+                Friendslist
+
+                <span id="lock-icon"
+                      aria-hidden="true">
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- AYMS -->
+
+    <section
+        id="panel-ayms"
+        role="tabpanel"
+        aria-labelledby="tab-ayms"
+        tabindex="0">
+
+        <div class="section-head">
+
+            <h2>Ayms</h2>
+            <span>0 pictures</span>
+
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div class="empty" id="ayms-empty">
+
+            <h2>No Ayms yet</h2>
+
+            <p>
+                Pictures uploaded by this user
+                will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- GROUPS -->
+
+    <section
+        id="panel-groups"
+        role="tabpanel"
+        aria-labelledby="tab-groups"
+        tabindex="0"
+        hidden>
+
+        <div class="section-head">
+
+            <h2>Groups</h2>
+
+        </div>
+
+        <div class="group-grid" id="groups-grid"></div>
+
+        <div class="empty" id="groups-empty">
+
+            <h2>No groups yet</h2>
+
+        </div>
+
+    </section>
+
+    <!-- FRIENDSLIST -->
+
+    <section
+        id="panel-friends"
+        role="tabpanel"
+        aria-labelledby="tab-friends"
+        tabindex="0"
+        hidden>
+
+        <div id="locked" class="empty">
+
+            <svg width="38"
+                 height="38"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 aria-hidden="true">
+
+                <rect x="5"
+                      y="10"
+                      width="14"
+                      height="11"
+                      rx="3"/>
+
+                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+
+            </svg>
+
+            <h2>Friendslist is locked</h2>
+
+            <p>
+                You must have an accepted friendship
+                with this user to view their friendslist.
+            </p>
+
+        </div>
+
+        <div id="friends-content" hidden>
+
+            <div class="section-head">
+
+                <h2>Friendslist</h2>
+
+            </div>
+
+            <div id="friends-grid"
+                 class="group-grid">
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- IMAGE VIEWER -->
+
+<dialog id="image-dialog">
+
+    <button id="close-image"
+            type="button"
+            class="close"
+            aria-label="Close image">
+
+        ×
+
+    </button>
+
+    <img id="large-image" alt="">
+
+    <p id="image-caption"></p>
+
+</dialog>
+
+<!-- EDIT PROFILE -->
+
+<dialog id="edit-profile-dialog">
+
+    <form id="edit-profile-form">
+
+        <div class="edit-header">
+
+            <h2>Edit profile</h2>
+
+            <button type="button"
+                    id="cancel-edit"
+                    aria-label="Close profile editor">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <label for="avatar-upload">
+            Profile picture
+        </label>
+
+        <input
+            type="file"
+            id="avatar-upload"
+            accept="image/png,image/jpeg,image/webp">
+
+        <label for="banner-upload">
+            Profile banner
+        </label>
+
+        <input
+            type="file"
+            id="banner-upload"
+            accept="image/png,image/jpeg,image/webp">
+
+        <label for="edit-name">
+            Display name
+        </label>
+
+        <input
+            type="text"
+            id="edit-name"
+            maxlength="30"
+            required>
+
+        <label for="edit-bio">
+            Biography
+        </label>
+
+        <textarea
+            id="edit-bio"
+            maxlength="160"
+            rows="4"
+            placeholder="Tell us about yourself...">
+        </textarea>
+
+        <p id="edit-status" role="status"></p>
+
+        <button type="submit" class="primary">
+
+            Save changes
+
+        </button>
+
+    </form>
+
+</dialog>
+    <script src="marquees.js" defer></script>
+    <script src="inventory.js" defer></script>
+</body>
+</html>

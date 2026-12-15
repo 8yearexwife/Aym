@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aym | Shop</title>
+
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="settings.css">
+
+</head>
+
+<body>
+
+<!-- =====================================
+     TOPBAR
+===================================== -->
+
+<header class="topbar">
+
+    <a class="logo" href="aymboard.html">
+        aym<span class="logo-dot"></span>
+    </a>
+
+    <span class="page-label">Shop</span>
+
+</header>
+
+
+<main class="shop-page">
+
+    <!-- =====================================
+         SHOP BANNER
+    ====================================== -->
+
+    <section class="shop-hero">
+
+        <div class="hero-target"></div>
+
+        <div class="shop-hero-content">
+
+            <div class="shop-heading">
+
+                <h1>Shop</h1>
+
+                <p>Customize your Aym experience.</p>
+
+            </div>
+
+            <div class="shop-ammo">
+
+                <span class="ammo-symbol">◎</span>
+
+                <div class="ammo-information">
+
+                    <span id="ammo-balance">
+                        0 Ammo
+                    </span>
+
+                    <span class="ammo-label">
+                        Your balance
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SHOP SEARCH
+    ====================================== -->
+
+    <section class="shop-toolbar">
+
+        <div class="shop-search">
+
+            <svg viewBox="0 0 24 24"
+                 width="20"
+                 height="20"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+
+                <circle cx="11" cy="11" r="7"/>
+
+                <path d="m16 16 5 5"/>
+
+            </svg>
+
+            <input type="search"
+                   id="shop-search"
+                   placeholder="Search items..."
+                   aria-label="Search shop items"
+                   autocomplete="off">
+
+        </div>
+
+        <select id="shop-sort"
+                aria-label="Sort shop items">
+
+            <option value="default">
+                Default
+            </option>
+
+            <option value="newest">
+                Newest
+            </option>
+
+            <option value="price-low">
+                Lowest price
+            </option>
+
+            <option value="price-high">
+                Highest price
+            </option>
+
+        </select>
+
+    </section>
+
+
+    <!-- =====================================
+         SHOP CATEGORIES
+    ====================================== -->
+
+    <nav class="shop-categories"
+         aria-label="Shop categories">
+
+        <!-- STICKERS -->
+
+        <button class="category-card"
+                data-category="stickers"
+                aria-pressed="false"
+                type="button">
+
+            <span class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     width="34"
+                     height="34"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linejoin="round">
+
+                    <path d="M12 22H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6z"/>
+
+                    <path d="M12 22v-6a4 4 0 0 1 4-4h6"/>
+
+                </svg>
+
+            </span>
+
+            <strong>Stickers</strong>
+
+            <span class="category-description">
+                Collect and send.
+            </span>
+
+        </button>
+
+
+        <!-- BANNER MARQUEES -->
+
+        <button class="category-card"
+                data-category="marquees"
+                aria-pressed="false"
+                type="button">
+
+            <span class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     width="34"
+                     height="34"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linejoin="round">
+
+                    <rect x="2" y="5"
+                          width="20"
+                          height="14"
+                          rx="3"/>
+
+                    <path d="M2 10h20"/>
+
+                    <path d="m6 15 3-2 3 3 3-2 5 4"/>
+
+                </svg>
+
+            </span>
+
+            <strong>Marquees</strong>
+
+            <span class="category-description">
+                Upgrade your banner.
+            </span>
+
+        </button>
+
+
+        <!-- EMOTES -->
+
+        <button class="category-card"
+                data-category="emotes"
+                aria-pressed="false"
+                type="button">
+
+            <span class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     width="34"
+                     height="34"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round">
+
+                    <circle cx="12" cy="12" r="9"/>
+
+                    <path d="M8 14a4 4 0 0 0 8 0"/>
+
+                    <path d="M9 9h.01M15 9h.01"/>
+
+                </svg>
+
+            </span>
+
+            <strong>Emotes</strong>
+
+            <span class="category-description">
+                Express yourself.
+            </span>
+
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         SHOP NAVIGATION
+    ====================================== -->
+
+    <nav class="shop-tabs"
+         role="tablist"
+         aria-label="Shop sections">
+
+        <button class="shop-tab active"
+                id="tab-items"
+                role="tab"
+                aria-selected="true"
+                aria-controls="items-panel"
+                type="button">
+
+            All items
+
+        </button>
+
+        <button class="shop-tab"
+                id="tab-inventory"
+                role="tab"
+                aria-selected="false"
+                aria-controls="inventory-panel"
+                tabindex="-1"
+                type="button">
+
+            Inventory
+
+            <span class="inventory-count"
+                  id="inventory-count">0</span>
+
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         AVAILABLE SHOP ITEMS
+    ====================================== -->
+
+    <section class="shop-panel"
+             id="items-panel"
+             role="tabpanel"
+             aria-labelledby="tab-items">
+
+        <div class="shop-section-heading">
+
+            <h2 id="shop-category-title">
+                All items
+            </h2>
+
+            <span id="shop-item-count">
+                0 items
+            </span>
+
+        </div>
+
+        <div class="shop-grid"
+             id="shop-grid">
+        </div>
+
+        <div class="shop-empty"
+             id="shop-empty">
+
+            <span class="shop-empty-icon">◇</span>
+
+            <h3>No items available yet</h3>
+
+            <p>New items will appear here.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PERSONAL INVENTORY
+    ====================================== -->
+
+    <section class="shop-panel"
+             id="inventory-panel"
+             role="tabpanel"
+             aria-labelledby="tab-inventory"
+             hidden>
+
+        <div class="shop-section-heading">
+
+            <h2>My Inventory</h2>
+
+            <span id="owned-item-count">
+                0 items
+            </span>
+
+        </div>
+
+        <div class="inventory-filters">
+
+            <button class="inventory-filter active"
+                    data-filter="all"
+                    aria-pressed="true"
+                    type="button">
+                All
+            </button>
+
+            <button class="inventory-filter"
+                    data-filter="stickers"
+                    aria-pressed="false"
+                    type="button">
+                Stickers
+            </button>
+
+            <button class="inventory-filter"
+                    data-filter="marquees"
+                    aria-pressed="false"
+                    type="button">
+                Marquees
+            </button>
+
+            <button class="inventory-filter"
+                    data-filter="emotes"
+                    aria-pressed="false"
+                    type="button">
+                Emotes
+            </button>
+
+        </div>
+
+        <div class="shop-grid"
+             id="inventory-grid">
+        </div>
+
+        <div class="shop-empty"
+             id="inventory-empty">
+
+            <span class="shop-empty-icon">▣</span>
+
+            <h3>Your inventory is empty</h3>
+
+            <p>Purchased items will appear here.</p>
+
+            <button id="browse-items"
+                    class="browse-items-button"
+                    type="button">
+
+                Browse items
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================
+     SHOP ITEM TEMPLATE
+===================================== -->
+
+<template id="shop-item-template">
+
+    <article class="shop-item">
+
+        <div class="item-preview">
+
+            <img class="item-image"
+                 alt=""
+                 loading="lazy">
+
+            <span class="item-rarity"
+                  hidden>
+            </span>
+
+            <span class="item-owned"
+                  hidden>
+
+                Owned
+
+            </span>
+
+        </div>
+
+        <div class="item-content">
+
+            <span class="item-category"></span>
+
+            <h3 class="item-name"></h3>
+
+            <p class="item-description"></p>
+
+            <div class="item-footer">
+
+                <span class="item-price"></span>
+
+                <button class="item-view-button"
+                        type="button">
+
+                    View
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</template>
+
+
+<!-- =====================================
+     INVENTORY ITEM TEMPLATE
+===================================== -->
+
+<template id="inventory-item-template">
+
+    <article class="inventory-item">
+
+        <div class="item-preview">
+
+            <img class="item-image"
+                 alt=""
+                 loading="lazy">
+
+            <span class="equipped-label"
+                  hidden>
+
+                Equipped
+
+            </span>
+
+        </div>
+
+        <div class="item-content">
+
+            <span class="item-category"></span>
+
+            <h3 class="item-name"></h3>
+
+            <button class="inventory-use-button"
+                    type="button">
+
+                View
+
+            </button>
+
+        </div>
+
+    </article>
+
+</template>
+
+
+<!-- =====================================
+     ITEM PURCHASE POPUP
+===================================== -->
+
+<dialog class="purchase-dialog"
+        id="purchase-dialog"
+        aria-labelledby="purchase-name">
+
+    <div class="purchase-header">
+
+        <h2>Item details</h2>
+
+        <button id="close-purchase"
+                type="button"
+                aria-label="Close">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="purchase-preview">
+
+        <img id="purchase-image"
+             alt="Item preview">
+
+    </div>
+
+    <span id="purchase-category"></span>
+
+    <h3 id="purchase-name"></h3>
+
+    <p id="purchase-description"></p>
+
+    <div class="purchase-summary">
+
+        <div class="purchase-row">
+
+            <span>Item price</span>
+
+            <strong id="purchase-price"></strong>
+
+        </div>
+
+        <div class="purchase-row">
+
+            <span>Your balance</span>
+
+            <strong id="purchase-balance"></strong>
+
+        </div>
+
+        <div class="purchase-row remaining-balance">
+
+            <span>Remaining balance</span>
+
+            <strong id="purchase-remaining"></strong>
+
+        </div>
+
+    </div>
+
+    <p id="purchase-status"
+       role="status">
+    </p>
+
+    <div class="purchase-actions">
+
+        <button id="cancel-purchase"
+                type="button">
+
+            Cancel
+
+        </button>
+
+        <button id="confirm-purchase"
+                type="button">
+
+            Purchase
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- =====================================
+     INVENTORY ITEM POPUP
+===================================== -->
+
+<dialog class="inventory-dialog"
+        id="inventory-dialog"
+        aria-labelledby="inventory-item-name">
+
+    <div class="purchase-header">
+
+        <h2>Owned item</h2>
+
+        <button id="close-inventory-item"
+                type="button"
+                aria-label="Close">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="purchase-preview">
+
+        <img id="inventory-item-image"
+             alt="Owned item preview">
+
+    </div>
+
+    <h3 id="inventory-item-name"></h3>
+
+    <p id="inventory-item-description"></p>
+
+    <p id="inventory-item-status"
+       role="status">
+    </p>
+
+    <button id="equip-item"
+            class="equip-item-button"
+            type="button"
+            hidden>
+
+        Equip
+
+    </button>
+
+    <button id="unequip-item"
+            class="unequip-item-button"
+            type="button"
+            hidden>
+
+        Unequip
+
+    </button>
+
+</dialog>
+
+
+<!-- =====================================
+     ORIGINAL AYM NAVBAR
+===================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-links">
+
+        <a href="aymboard.html">Home</a>
+
+        <a href="groups.html">Groups</a>
+
+        <a href="shop.html"
+           class="current-page"
+           aria-current="page">
+
+            Shop
+
+        </a>
+
+        <a href="profile.html?me=1">Profile</a>
+
+    </div>
+
+    <button class="aym-button"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+        <span class="plus">+</span>
+
+        <span class="aym-label">aym?</span>
+
+        <span class="flame">🔥</span>
+
+    </button>
+
+</nav>
+
+
+<!-- =====================================
+     BYTE MASCOT
+===================================== -->
+
+<div class="byte-mascot">
+
+    <div class="byte-speech" id="byte-speech">
+
+        Something catch your Aym?
+
+    </div>
+
+    <img src="byte.png"
+         id="byte-image"
+         alt="Byte the robotic shark">
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="shop.js" defer></script>
+<script src="settings.js" defer></script>
+
+</body>
+
+</html>

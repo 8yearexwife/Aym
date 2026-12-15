@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aym | Group</title>
+
+    <link rel="stylesheet" href="group.css">
+    <link rel="stylesheet" href="settings.css">
+
+</head>
+
+<body>
+
+<!-- =================================
+     TOPBAR
+================================== -->
+
+<header class="topbar">
+
+    <a class="logo" href="aymboard.html">
+        aym<span class="logo-dot"></span>
+    </a>
+
+    <a class="back-to-groups" href="groups.html">
+        ← All groups
+    </a>
+
+</header>
+
+
+<main class="group-page">
+
+    <!-- =================================
+         GROUP HEADER
+    ================================== -->
+
+    <section class="group-header">
+
+        <div class="group-banner"
+             id="group-banner">
+        </div>
+
+        <div class="group-header-content">
+
+            <div class="group-avatar"
+                 id="group-avatar">
+            </div>
+
+            <div class="group-identity">
+
+                <h1 id="group-name">Group</h1>
+
+                <div class="group-metadata">
+
+                    <span id="group-member-count"></span>
+
+                    <span id="group-online-count"></span>
+
+                    <span id="group-visibility"></span>
+
+                </div>
+
+            </div>
+
+            <button class="group-menu-button"
+                    id="group-menu-button"
+                    aria-label="Group options"
+                    aria-expanded="false"
+                    type="button">
+
+                ⋯
+
+            </button>
+
+        </div>
+
+        <!-- GROUP OPTIONS -->
+
+        <div class="group-menu"
+             id="group-menu"
+             hidden>
+
+            <button id="invite-members" type="button">
+                Invite members
+            </button>
+
+            <button id="mute-group" type="button">
+                Mute group
+            </button>
+
+            <button id="edit-group" type="button" hidden>
+                Edit group
+            </button>
+
+            <button id="manage-members" type="button" hidden>
+                Manage members
+            </button>
+
+            <button id="leave-group"
+                    class="danger-option"
+                    type="button"
+                    hidden>
+
+                Leave group
+
+            </button>
+
+            <button id="delete-group"
+                    class="danger-option"
+                    type="button"
+                    hidden>
+
+                Delete group
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         GROUP NAVIGATION
+    ================================== -->
+
+    <nav class="group-tabs"
+         role="tablist"
+         aria-label="Group sections">
+
+        <button class="group-tab active"
+                id="tab-chat"
+                data-tab="chat"
+                role="tab"
+                aria-selected="true"
+                aria-controls="chat-panel"
+                type="button">
+
+            Chat
+
+        </button>
+
+        <button class="group-tab"
+                id="tab-members"
+                data-tab="members"
+                role="tab"
+                aria-selected="false"
+                aria-controls="members-panel"
+                tabindex="-1"
+                type="button">
+
+            Members
+
+        </button>
+
+        <button class="group-tab"
+                id="tab-gallery"
+                data-tab="gallery"
+                role="tab"
+                aria-selected="false"
+                aria-controls="gallery-panel"
+                tabindex="-1"
+                type="button">
+
+            Gallery
+
+        </button>
+
+        <button class="group-tab play-tab"
+                id="tab-play"
+                data-tab="play"
+                role="tab"
+                aria-selected="false"
+                aria-controls="play-panel"
+                tabindex="-1"
+                type="button">
+
+            Aym &amp; Play
+
+        </button>
+
+        <button class="group-tab"
+                id="tab-about"
+                data-tab="about"
+                role="tab"
+                aria-selected="false"
+                aria-controls="about-panel"
+                tabindex="-1"
+                type="button">
+
+            About
+
+        </button>
+
+    </nav>
+
+
+    <!-- =================================
+         CHAT PANEL
+    ================================== -->
+
+    <section class="group-panel chat-panel"
+             id="chat-panel"
+             role="tabpanel"
+             aria-labelledby="tab-chat">
+
+        <!-- PINNED MESSAGE -->
+
+        
+<!-- PINNED MESSAGES -->
+
+<div class="pinned-message" id="pinned-message">
+
+    <button class="pinned-toggle"
+            id="view-pinned"
+            type="button"
+            aria-expanded="false"
+            aria-controls="pinned-list">
+
+        <span>📌 Pinned messages</span>
+
+        <span class="pinned-count"
+              id="pinned-message-content">0</span>
+
+        <span class="pinned-arrow">⌄</span>
+
+    </button>
+
+</div>
+
+<div class="pinned-list"
+     id="pinned-list"
+     hidden>
+</div>
+
+
+
+        <!-- CHAT MESSAGES -->
+
+        <div class="chat-messages"
+             id="chat-messages"
+             role="log"
+             aria-live="polite">
+
+            <div class="chat-empty"
+                 id="chat-empty">
+
+                <span class="chat-empty-icon">◎</span>
+
+                <h3>Start the conversation</h3>
+
+                <p>No messages yet.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TYPING INDICATOR -->
+
+        <div class="typing-indicator"
+             id="typing-indicator"
+             hidden>
+        </div>
+
+
+        <!-- MESSAGE COMPOSER -->
+
+        <div class="composer-area">
+
+            <!-- AMMO REWARD -->
+
+            <div class="ammo-reward"
+                 id="ammo-reward"
+                 role="status"
+                 hidden>
+
+                +5 Ammo
+
+            </div>
+
+
+            <!-- MESSAGE REPLY PREVIEW -->
+
+            <div class="reply-preview"
+                 id="reply-preview"
+                 hidden>
+
+                <div class="reply-preview-content">
+
+                    <span id="reply-username"></span>
+
+                    <p id="reply-text"></p>
+
+                </div>
+
+                <button id="cancel-reply"
+                        type="button"
+                        aria-label="Cancel reply">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div class="attachment-preview"
+                 id="attachment-preview"
+                 hidden>
+
+                <img id="attachment-image"
+                     alt="Attachment preview">
+
+                <button id="remove-attachment"
+                        type="button"
+                        aria-label="Remove attachment">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <!-- STICKER PICKER -->
+
+            <div class="sticker-picker"
+                 id="sticker-picker"
+                 hidden>
+
+                <div class="sticker-grid"
+                     id="sticker-grid">
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE INPUT -->
+
+            <form class="chat-composer"
+                  id="chat-form">
+
+                <button class="composer-button"
+                        id="attach-button"
+                        type="button"
+                        aria-label="Attach image">
+
+                    <svg viewBox="0 0 24 24"
+                         width="23"
+                         height="23"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="3" y="3"
+                              width="18" height="18"
+                              rx="4"/>
+
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+
+                        <path d="m3 17 5-5 4 4 4-5 5 6"/>
+
+                    </svg>
+
+                </button>
+
+                <input type="file"
+                       id="chat-attachment"
+                       accept="image/png,image/jpeg,image/webp,image/gif"
+                       hidden>
+
+
+                <button class="composer-button"
+                        id="sticker-button"
+                        type="button"
+                        aria-label="Open stickers">
+
+                    <svg viewBox="0 0 24 24"
+                         width="23"
+                         height="23"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M8 14a4 4 0 0 0 8 0"/>
+
+                        <path d="M9 9h.01M15 9h.01"/>
+
+                    </svg>
+
+                </button>
+
+
+                <textarea id="message-input"
+                          placeholder="Send a message..."
+                          aria-label="Message"
+                          rows="1"
+                          maxlength="2000"></textarea>
+
+
+                <button class="send-button"
+                        id="send-message"
+                        type="submit"
+                        aria-label="Send message">
+
+                    <svg viewBox="0 0 24 24"
+                         width="22"
+                         height="22"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m22 2-7 20-4-9-9-4z"/>
+
+                        <path d="M22 2 11 13"/>
+
+                    </svg>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         MEMBERS PANEL
+    ================================== -->
+
+    <section class="group-panel"
+             id="members-panel"
+             role="tabpanel"
+             aria-labelledby="tab-members"
+             hidden>
+
+        <div class="panel-heading">
+
+            <h2>Members</h2>
+
+            <button id="members-invite-button"
+                    type="button">
+
+                + Invite
+
+            </button>
+
+        </div>
+
+        <input type="search"
+               class="member-search"
+               id="member-search"
+               aria-label="Search members"
+               placeholder="Search members...">
+
+        <div class="member-list"
+             id="member-list">
+        </div>
+
+        <div class="panel-empty"
+             id="members-empty">
+
+            <p>No members to display.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         GALLERY PANEL
+    ================================== -->
+
+    <section class="group-panel"
+             id="gallery-panel"
+             role="tabpanel"
+             aria-labelledby="tab-gallery"
+             hidden>
+
+        <div class="panel-heading">
+
+            <h2>Gallery</h2>
+
+            <span id="gallery-count"></span>
+
+        </div>
+
+        <div class="gallery-grid"
+             id="gallery-grid">
+        </div>
+
+        <div class="panel-empty"
+             id="gallery-empty">
+
+            <span class="panel-empty-icon">▧</span>
+
+            <h3>No images yet</h3>
+
+            <p>Images shared in chat will appear here.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         AYM & PLAY
+    ================================== -->
+
+    <section class="group-panel"
+             id="play-panel"
+             role="tabpanel"
+             aria-labelledby="tab-play"
+             hidden>
+
+        <div class="play-header">
+
+            <h2>Aym &amp; Play</h2>
+
+        </div>
+
+        <div class="play-games-grid"
+             id="play-games-grid">
+        </div>
+
+        <div class="play-empty">
+
+            <span class="play-empty-icon">♠</span>
+
+            <h3>Coming soon</h3>
+
+            <p>Games built into your group.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ABOUT PANEL
+    ================================== -->
+
+    <section class="group-panel"
+             id="about-panel"
+             role="tabpanel"
+             aria-labelledby="tab-about"
+             hidden>
+
+        <div class="about-card">
+
+            <h2>About this group</h2>
+
+            <p id="group-description"></p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>Group information</h3>
+
+            <div class="about-row">
+
+                <span>Created by</span>
+
+                <strong id="group-owner"></strong>
+
+            </div>
+
+            <div class="about-row">
+
+                <span>Created on</span>
+
+                <strong id="group-created"></strong>
+
+            </div>
+
+            <div class="about-row">
+
+                <span>Category</span>
+
+                <strong id="group-category"></strong>
+
+            </div>
+
+            <div class="about-row">
+
+                <span>Visibility</span>
+
+                <strong id="about-visibility"></strong>
+
+            </div>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>Group rules</h3>
+
+            <div id="group-rules">
+
+                <p>No additional rules have been set.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     CHAT MESSAGE TEMPLATE
+================================== -->
+
+<template id="message-template">
+
+    <article class="chat-message">
+
+        <button class="message-avatar"
+                aria-label="View sender profile"
+                type="button">
+        </button>
+
+        <div class="message-body">
+
+            <div class="message-heading">
+
+                <button class="message-username"
+                        type="button">
+                </button>
+
+                <time class="message-time"></time>
+
+            </div>
+
+            <div class="message-reply" hidden></div>
+
+            <div class="message-bubble">
+
+                <p class="message-text"></p>
+
+                <img class="message-image"
+                     alt="Shared image"
+                     loading="lazy"
+                     hidden>
+
+            </div>
+
+            <div class="message-reactions"></div>
+
+            <div class="message-actions">
+
+                <button class="react-message"
+                        aria-label="React to message"
+                        type="button">
+
+                    ♡
+
+                </button>
+
+                <button class="reply-message"
+                        type="button">
+
+                    Reply
+
+                </button>
+
+                <button class="fire-message"
+                        type="button"
+                        hidden>
+
+                    🔥 Fire!
+
+                </button>
+
+                <button class="more-message"
+                        aria-label="More message options"
+                        type="button">
+
+                    ⋯
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</template>
+
+
+<!-- =================================
+     MEMBER TEMPLATE
+================================== -->
+
+<template id="member-template">
+
+    <article class="group-member">
+
+        <button class="member-avatar"
+                aria-label="View member profile"
+                type="button">
+        </button>
+
+        <div class="member-info">
+
+            <button class="member-name"
+                    type="button">
+            </button>
+
+            <span class="member-role"></span>
+
+        </div>
+
+        <span class="member-status"></span>
+
+        <button class="add-member-friend"
+                type="button"
+                hidden>
+
+            Add friend
+
+        </button>
+
+    </article>
+
+</template>
+
+
+<!-- EDIT GROUP POPUP -->
+
+<dialog class="edit-group-dialog"
+        id="edit-group-dialog"
+        aria-labelledby="edit-group-title">
+
+    <form id="edit-group-form">
+
+        <div class="edit-group-header">
+
+            <h2 id="edit-group-title">Edit group</h2>
+
+            <button type="button"
+                    id="close-edit-group"
+                    aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <label for="edit-group-name">
+            Group name
+        </label>
+
+        <input type="text"
+               id="edit-group-name"
+               maxlength="40"
+               required>
+
+        <label for="edit-group-description">
+            Description
+        </label>
+
+        <textarea id="edit-group-description"
+                  maxlength="300"
+                  rows="3"
+                  required></textarea>
+
+        <label for="edit-group-rules">
+            Group rules
+        </label>
+
+        <textarea id="edit-group-rules"
+                  maxlength="2000"
+                  placeholder="Set your group's rules..."
+                  rows="5"></textarea>
+
+        <p id="edit-group-status" role="status"></p>
+
+        <div class="edit-group-actions">
+
+            <button type="button"
+                    id="cancel-edit-group">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    id="save-group-changes">
+                Save changes
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =================================
+     ORIGINAL AYM NAVBAR
+================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-links">
+
+        <a href="aymboard.html">Home</a>
+
+        <a href="groups.html">Groups</a>
+
+        <a href="shop.html">Shop</a>
+
+        <a href="profile.html?me=1">Profile</a>
+
+    </div>
+
+    <button class="aym-button"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+        <span class="plus">+</span>
+
+        <span class="aym-label">aym?</span>
+
+        <span class="flame">🔥</span>
+
+    </button>
+
+</nav>
+
+
+<!-- SCRIPTS -->
+
+<script src="group.js" defer></script>
+<script src="settings.js" defer></script>
+
+</body>
+
+</html>

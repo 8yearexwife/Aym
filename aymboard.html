@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aym Dashboard</title>
+    <link rel="stylesheet" href="aymboard.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="logo" href="aymboard.html">
+        aym<span class="logo-dot"></span>
+    </a>
+</header>
+
+<main class="dashboard">
+
+    <!-- LEFT GRID -->
+
+    <aside class="left-grid">
+
+        
+<!-- DASHBOARD PROFILE CARD -->
+
+<a href="profile.html?me=1" class="mini-profile">
+
+    <div class="mini-banner" id="mini-banner"></div>
+
+    <div class="mini-profile-info">
+
+        <div class="mini-avatar" id="mini-avatar">
+            U
+        </div>
+
+        <h2 id="mini-name">Username</h2>
+
+        <p id="mini-username">@username</p>
+
+        <div class="mini-profile-link">
+            View profile →
+        </div>
+
+    </div>
+
+</a>
+
+
+      
+<!-- FRIENDS CARD -->
+
+<section class="side-card">
+
+    <div class="side-card-header">
+        <h3>Friends</h3>
+        <span class="side-count" id="friends-count">0</span>
+    </div>
+
+    <div class="side-card-content" id="friends-list">
+        <div class="side-empty">
+            <span class="side-empty-icon">♙</span>
+            <p>No friends yet</p>
+        </div>
+    </div>
+
+    <button class="side-button"
+            id="find-friends"
+            type="button"
+            disabled>
+        Find friends
+    </button>
+
+</section>
+
+<!-- GROUPS CARD -->
+
+<section class="side-card">
+
+    <div class="side-card-header">
+        <h3>Groups</h3>
+        <span class="side-count" id="groups-count">0</span>
+    </div>
+
+    <div class="side-card-content" id="joined-groups">
+        <div class="side-empty">
+            <span class="side-empty-icon">▦</span>
+            <p>No groups yet</p>
+        </div>
+    </div>
+
+    <a href="groups.html" class="side-button">
+        Discover groups
+    </a>
+
+</section>
+
+<!-- AMMO CARD -->
+
+<section class="side-card ammo-card">
+
+    <div class="side-card-header">
+        <h3>Ammo</h3>
+        <span class="ammo-symbol">✦</span>
+    </div>
+
+    <div class="ammo-display">
+
+        <span class="ammo-label">AVAILABLE BALANCE</span>
+
+        <p id="ammo-balance">0 Ammo</p>
+
+        <span class="ammo-description">
+        </span>
+
+    </div>
+
+    <div class="ammo-actions">
+
+        <button class="ammo-shortcut"
+                type="button"
+                id="open-bounties"
+                disabled>
+            <span>◎</span>
+            Bounties
+        </button>
+
+        <a href="shop.html" class="ammo-shortcut">
+            <span>◇</span>
+            Shop
+        </a>
+
+    </div>
+
+</section>
+
+</aside>
+
+    <!-- CENTER GRID -->
+
+    <section class="center-grid">
+
+        <article class="aym-post">
+            <h3>@username</h3>
+            <p>Welcome to Aym!</p>
+
+            <div class="post-actions">
+
+                <button class="reaction-button" type="button">
+                    ♡
+                </button>
+
+                <button class="fire-button" type="button">
+                    🔥 Fire!
+                </button>
+
+            </div>
+        </article>
+
+        <article class="aym-post">
+            <h3>@byte</h3>
+            <p>Social unlocked.</p>
+
+            <div class="post-actions">
+
+                <button class="reaction-button" type="button">
+                    ♡
+                </button>
+
+                <button class="fire-button" type="button">
+                    🔥 Fire!
+                </button>
+
+            </div>
+        </article>
+
+        <article class="aym-post">
+            <h3>@byte</h3>
+            <p>Welcome to Aym Laboratories! 🦈</p>
+
+            <div class="post-actions">
+
+                <button class="reaction-button" type="button">
+                    ♡
+                </button>
+
+                <button class="fire-button" type="button">
+                    🔥 Fire!
+                </button>
+
+            </div>
+        </article>
+
+    </section>
+
+    <!-- RIGHT GRID -->
+
+    <aside class="right-grid">
+
+       
+<!-- RIGHT GRID -->
+
+<aside class="right-grid">
+
+    <!-- AYM SHUFFLE -->
+
+    <section class="right-card shuffle-card">
+
+        <div class="right-card-header">
+
+            <h3>Aym Shuffle</h3>
+
+            <span class="shuffle-symbol">⤨</span>
+
+        </div>
+
+        <div class="shuffle-preview" id="shuffle-preview">
+
+            <span class="shuffle-icon">⤨</span>
+
+            <p id="shuffle-message">
+                Discover something unexpected.
+            </p>
+
+        </div>
+
+        <button class="shuffle-button"
+                id="shuffle-button"
+                type="button">
+
+            Shuffle Ayms
+
+        </button>
+
+        <p class="shuffle-description">
+            A different discovery every shuffle.
+        </p>
+
+    </section>
+
+    <!-- MEET BYTE -->
+
+    <section class="right-card byte-infocard">
+
+        <div class="byte-card-banner">
+
+            <div class="byte-lab-label">
+                AYM LABORATORIES
+            </div>
+
+            <span class="byte-id">
+                MASCOT NO. 001
+            </span>
+
+            <img src="byte.png"
+                 class="byte-card-image"
+                 alt="Byte the robotic shark">
+
+        </div>
+
+        <div class="byte-card-content">
+
+            <h3 class="byte-card-name">Byte</h3>
+
+            <p class="byte-card-role">
+                Official Aym mascot
+            </p>
+
+            <p class="byte-card-bio">
+                A little robotic shark with a big
+                personality and an appetite for Ammo.
+            </p>
+
+            <div class="byte-details">
+
+                <div class="byte-detail">
+                    <span>Species</span>
+                    <strong>Robotic shark</strong>
+                </div>
+
+                <div class="byte-detail">
+                    <span>Origin</span>
+                    <strong>Aym Laboratories</strong>
+                </div>
+
+                <div class="byte-detail">
+                    <span>Favorite food</span>
+                    <strong>Ammo</strong>
+                </div>
+
+                <div class="byte-detail">
+                    <span>Personality</span>
+                    <strong>Playful & curious</strong>
+                </div>
+
+            </div>
+
+            <div class="byte-card-quote">
+                "Having a jawsome day?"
+            </div>
+
+        </div>
+
+    </section>
+
+</aside>
+
+    </aside>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="nav-links">
+
+        <a href="aymboard.html">Home</a>
+        <a href="groups.html">Groups</a>
+        <a href="shop.html">Shop</a>
+        <a href="profile.html?me=1">Profile</a>
+
+    </div>
+
+    <button class="aym-button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+        <span class="plus">+</span>
+        <span class="aym-label">aym?</span>
+        <span class="flame">🔥</span>
+
+    </button>
+
+</nav>
+
+<!-- POST COMPOSER -->
+
+<dialog class="post-composer">
+
+    <form id="post-form">
+
+        <h2>New Aym</h2>
+
+        <textarea
+            id="post-content"
+            placeholder="What's on your mind?"
+        ></textarea>
+
+        <div class="image-preview" id="image-preview">
+
+            <img id="preview-image" alt="Image preview">
+
+            <button type="button" id="remove-image">
+                ×
+            </button>
+
+        </div>
+
+        <label class="upload-button">
+
+            📷 Add image
+
+            <input type="file"
+                   id="post-image"
+                   accept="image/*"
+                   hidden>
+
+        </label>
+
+        <button type="button" id="cancel-post">
+            Cancel
+        </button>
+
+        <button type="submit">
+            Post Aym
+        </button>
+
+    </form>
+
+</dialog>
+
+<!-- BYTE -->
+
+<div class="byte-mascot">
+
+    <div class="byte-speech" id="byte-speech">
+        Having a jawsome day?
+    </div>
+
+    <img src="byte.png"
+         id="byte-image"
+         alt="Byte the shark robot">
+
+</div>
+
+<!-- SUPPLY DROP -->
+
+<dialog class="supply-popup" id="supply-popup">
+
+    <button id="close-supply" type="button">
+        ×
+    </button>
+
+    <span class="supply-label">
+        INCOMING SUPPLIES
+    </span>
+
+    <img src="byte.png"
+         class="supply-byte"
+         alt="Byte">
+
+    <div id="supply-crate">📦</div>
+
+    <h2 id="supply-title">Supply Drop!</h2>
+
+    <p id="supply-message">
+        Byte brought you something!
+    </p>
+
+    <button id="claim-supply" type="button">
+        Open Supply Drop
+    </button>
+
+</dialog>
+
+<script src="dashboard.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

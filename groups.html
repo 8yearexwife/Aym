@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aym | Groups</title>
+
+    <link rel="stylesheet" href="groups.css">
+    <link rel="stylesheet" href="settings.css">
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<header class="topbar">
+
+    <a class="logo" href="aymboard.html">
+        aym<span class="logo-dot"></span>
+    </a>
+
+    <span class="page-label">Groups</span>
+
+</header>
+
+
+<main class="groups-page">
+
+    <!-- GROUPS HEADER -->
+
+    <section class="groups-hero">
+
+        <div class="hero-target"></div>
+
+        <div class="groups-hero-content">
+                
+            </span>
+
+            <h1>Groups</h1>
+
+            <p>Shared interests. New connections.</p>
+
+            <button id="create-group"
+                    class="create-group-button"
+                    type="button">
+
+                + Create group
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- GROUP SEARCH -->
+
+    <section class="groups-toolbar">
+
+        <div class="group-search">
+
+            <svg viewBox="0 0 24 24"
+                 width="20"
+                 height="20"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 aria-hidden="true">
+
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 5 5"/>
+
+            </svg>
+
+            <input type="search"
+                   id="group-search"
+                   aria-label="Search groups"
+                   placeholder="Search groups..."
+                   autocomplete="off">
+
+        </div>
+
+        <select id="group-category"
+                aria-label="Filter by category">
+
+            <option value="all">All categories</option>
+            <option value="gaming">Gaming</option>
+            <option value="art">Art & Design</option>
+            <option value="anime">Anime & Manga</option>
+            <option value="music">Music</option>
+            <option value="technology">Technology</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="general">General</option>
+            <option value="other">Other</option>
+
+        </select>
+
+    </section>
+
+
+    <!-- GROUP TABS -->
+
+    <nav class="group-tabs"
+         role="tablist"
+         aria-label="Group sections">
+
+        <button class="group-tab active"
+                id="tab-discover"
+                data-tab="discover"
+                role="tab"
+                aria-selected="true"
+                aria-controls="discover-panel"
+                type="button">
+
+            Discover
+
+        </button>
+
+        <button class="group-tab"
+                id="tab-my-groups"
+                data-tab="my-groups"
+                role="tab"
+                aria-selected="false"
+                aria-controls="my-groups-panel"
+                tabindex="-1"
+                type="button">
+
+            My Groups
+
+            <span id="my-groups-count"
+                  class="group-count">0</span>
+
+        </button>
+
+        <button class="group-tab"
+                id="tab-invitations"
+                data-tab="invitations"
+                role="tab"
+                aria-selected="false"
+                aria-controls="invitations-panel"
+                tabindex="-1"
+                type="button">
+
+            Invitations
+
+            <span id="invitation-count"
+                  class="group-count">0</span>
+
+        </button>
+
+    </nav>
+
+
+    <!-- DISCOVER GROUPS -->
+
+    <section class="group-panel"
+             id="discover-panel"
+             role="tabpanel"
+             aria-labelledby="tab-discover">
+
+        <div class="group-section-heading">
+
+            <h2>Discover groups</h2>
+
+            <span id="discover-count">0 groups</span>
+
+        </div>
+
+        <div class="groups-grid"
+             id="discover-grid">
+        </div>
+
+        <div class="groups-empty"
+             id="discover-empty">
+
+            <span class="groups-empty-icon">◎</span>
+
+            <h3>No groups yet</h3>
+
+            <p>Be the first to create a group.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY GROUPS -->
+
+    <section class="group-panel"
+             id="my-groups-panel"
+             role="tabpanel"
+             aria-labelledby="tab-my-groups"
+             hidden>
+
+        <div class="group-section-heading">
+
+            <h2>My Groups</h2>
+
+        </div>
+
+        <div class="groups-grid"
+             id="my-groups-grid">
+        </div>
+
+        <div class="groups-empty"
+             id="my-groups-empty">
+
+            <span class="groups-empty-icon">▦</span>
+
+            <h3>You haven't joined any groups</h3>
+
+            <p>
+                Discover groups or create one of your own.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INVITATIONS -->
+
+    <section class="group-panel"
+             id="invitations-panel"
+             role="tabpanel"
+             aria-labelledby="tab-invitations"
+             hidden>
+
+        <div class="group-section-heading">
+
+            <h2>Group invitations</h2>
+
+        </div>
+
+        <div id="invitations-list"></div>
+
+        <div class="groups-empty"
+             id="invitations-empty">
+
+            <span class="groups-empty-icon">✉</span>
+
+            <h3>No invitations</h3>
+
+            <p>Group invitations will appear here.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- GROUP CARD TEMPLATE -->
+
+<template id="group-card-template">
+
+    <article class="group-card">
+
+        <div class="group-banner"></div>
+
+        <div class="group-card-content">
+
+            <div class="group-avatar"></div>
+
+            <span class="group-category-tag"></span>
+
+            <h3 class="group-name"></h3>
+
+            <p class="group-description"></p>
+
+            <div class="group-card-meta">
+
+                <span class="group-member-count"></span>
+
+                <span class="group-visibility"></span>
+
+            </div>
+
+            <button class="group-open-button"
+                    type="button">
+
+                View group
+
+            </button>
+
+        </div>
+
+    </article>
+
+</template>
+
+
+<!-- CREATE GROUP POPUP -->
+
+<dialog class="group-dialog"
+        id="create-group-dialog"
+        aria-labelledby="create-group-title">
+
+    <form id="create-group-form">
+
+        <div class="group-dialog-header">
+
+            <h2 id="create-group-title">
+                Create group
+            </h2>
+
+            <button id="close-create-group"
+                    type="button"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- GROUP BANNER -->
+
+        <label class="group-banner-upload"
+               for="group-banner-input">
+
+            <img id="group-banner-preview"
+                 alt="Group banner preview"
+                 hidden>
+
+            <span>+ Upload banner</span>
+
+        </label>
+
+        <input type="file"
+               id="group-banner-input"
+               accept="image/png,image/jpeg,image/webp"
+               hidden>
+
+
+        <!-- GROUP ICON -->
+
+        <label class="group-icon-upload"
+               for="group-icon-input">
+
+            <img id="group-icon-preview"
+                 alt="Group icon preview"
+                 hidden>
+
+            <span>+</span>
+
+        </label>
+
+        <input type="file"
+               id="group-icon-input"
+               accept="image/png,image/jpeg,image/webp"
+               hidden>
+
+
+        <!-- GROUP INFORMATION -->
+
+        <label for="group-name">
+            Group name
+        </label>
+
+        <input type="text"
+               id="group-name"
+               placeholder="Name your group"
+               maxlength="40"
+               required>
+
+
+        <label for="group-description">
+            Description
+        </label>
+
+        <textarea id="group-description"
+                  placeholder="What is your group about?"
+                  maxlength="300"
+                  rows="4"
+                  required></textarea>
+
+
+        <label for="create-group-category">
+            Category
+        </label>
+
+        <select id="create-group-category" required>
+
+            <option value="">Select a category</option>
+            <option value="gaming">Gaming</option>
+            <option value="art">Art & Design</option>
+            <option value="anime">Anime & Manga</option>
+            <option value="music">Music</option>
+            <option value="technology">Technology</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="general">General</option>
+            <option value="other">Other</option>
+
+        </select>
+
+
+        <!-- GROUP PRIVACY -->
+
+        <label for="group-visibility">
+            Group visibility
+        </label>
+
+        <select id="group-visibility">
+
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+
+        </select>
+
+        <p class="group-privacy-description"
+           id="group-privacy-description">
+
+            Public groups can be discovered
+            and joined by other users.
+
+        </p>
+
+
+        <p id="group-form-status"
+           role="status"></p>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="group-form-actions">
+
+            <button type="button"
+                    id="cancel-create-group">
+
+                Cancel
+
+            </button>
+
+            <button type="submit"
+                    id="submit-group">
+
+                Create group
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ORIGINAL AYM NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="nav-links">
+
+        <a href="aymboard.html">Home</a>
+
+        <a href="groups.html"
+           class="current-page"
+           aria-current="page">Groups</a>
+
+        <a href="shop.html">Shop</a>
+
+        <a href="profile.html?me=1">Profile</a>
+
+    </div>
+
+    <button class="aym-button"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+        <span class="plus">+</span>
+        <span class="aym-label">aym?</span>
+        <span class="flame">🔥</span>
+
+    </button>
+
+</nav>
+
+
+<!-- BYTE MASCOT -->
+
+<div class="byte-mascot">
+
+    <div class="byte-speech" id="byte-speech">
+
+        Better together, sharklings!
+
+    </div>
+
+    <img src="byte.png"
+         id="byte-image"
+         alt="Byte the shark robot">
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="groups.js" defer></script>
+<script src="settings.js" defer></script>
+
+</body>
+</html>

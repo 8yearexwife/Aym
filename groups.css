@@ -1,0 +1,1398 @@
+
+/* =====================================
+   AYM GROUPS V1
+   Social Unlocked.
+===================================== */
+
+:root {
+    --blue: #3984f5;
+    --dark-blue: #2156d9;
+    --navy: #1744b5;
+    --background: #f2f5fc;
+    --surface: #ffffff;
+    --text: #19243d;
+    --muted: #8794aa;
+    --border: #e0e8f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #90b8ff;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 65px;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: baseline;
+
+    color: var(--blue);
+
+    font-size: 37px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo-dot {
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+
+    margin-left: 5px;
+
+    background: #ff4054;
+    border-radius: 50%;
+}
+
+.page-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =====================================
+   GROUPS PAGE
+===================================== */
+
+.groups-page {
+    width: 100%;
+    max-width: 1120px;
+
+    margin: 25px auto;
+    padding: 0 20px 150px;
+}
+
+/* =====================================
+   GROUPS HERO
+===================================== */
+
+.groups-hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        120deg,
+        #1744b5,
+        #3984f5
+    );
+
+    color: white;
+    border-radius: 19px;
+
+    box-shadow: 0 8px 25px #2156d920;
+}
+
+.groups-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #c7ddff;
+}
+
+.groups-hero h1 {
+    font-size: 36px;
+    font-weight: 900;
+
+    margin: 8px 0;
+    letter-spacing: -1px;
+}
+
+.groups-hero p {
+    font-size: 13px;
+    color: #e0ecff;
+
+    margin: 0 0 20px;
+}
+
+/* TARGET PATTERN */
+
+.hero-target {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -60px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        transparent 0 30px,
+        #ffffff20 31px 33px,
+        transparent 34px 48px
+    );
+
+    pointer-events: none;
+}
+
+.create-group-button {
+    padding: 11px 18px;
+
+    background: white;
+    color: var(--dark-blue);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    transition: transform .2s,
+                background .2s;
+}
+
+.create-group-button:hover {
+    background: #edf3ff;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+.groups-toolbar {
+    display: flex;
+    gap: 12px;
+
+    margin: 20px 0 14px;
+}
+
+.group-search {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 10px;
+    padding: 0 14px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    color: var(--blue);
+}
+
+.group-search svg {
+    flex-shrink: 0;
+}
+
+.group-search input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 0;
+
+    background: transparent;
+    color: var(--text);
+
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.group-search input::placeholder {
+    color: var(--muted);
+}
+
+.group-search:focus-within {
+    border-color: var(--blue);
+}
+
+#group-category {
+    min-width: 155px;
+
+    padding: 12px;
+
+    background: white;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* =====================================
+   GROUP TABS
+===================================== */
+
+.group-tabs {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.group-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    gap: 7px;
+
+    padding: 12px 8px;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    transition: background .2s,
+                color .2s;
+}
+
+.group-tab:hover {
+    background: #f5f8ff;
+    color: var(--blue);
+}
+
+.group-tab.active,
+.group-tab[aria-selected="true"] {
+    background: var(--blue);
+    color: white;
+}
+
+.group-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    background: #edf3ff;
+    color: var(--blue);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.group-tab.active .group-count {
+    background: #ffffff30;
+    color: white;
+}
+
+/* =====================================
+   GROUP SECTIONS
+===================================== */
+
+.group-panel {
+    animation: panelIn .25s ease;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.group-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin: 24px 0 14px;
+}
+
+.group-section-heading h2 {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.group-section-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================
+   GROUP CARD GRID
+===================================== */
+
+.groups-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+/* GROUP CARD */
+
+.group-card {
+    position: relative;
+    min-width: 0;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px #2156d908;
+
+    transition: transform .2s,
+                box-shadow .2s,
+                border-color .2s;
+}
+
+.group-card:hover {
+    transform: translateY(-4px);
+    border-color: #bfd4fa;
+    box-shadow: 0 10px 25px #2156d915;
+}
+
+/* GROUP BANNER */
+
+.group-banner {
+    height: 115px;
+
+    background: linear-gradient(
+        135deg,
+        #1744b5,
+        #3984f5
+    );
+
+    background-position: center;
+    background-size: cover;
+}
+
+.group-card-content {
+    padding: 0 15px 15px;
+}
+
+/* GROUP AVATAR */
+
+.group-avatar {
+    position: relative;
+
+    width: 65px;
+    height: 65px;
+
+    margin-top: -32px;
+    margin-bottom: 12px;
+
+    display: grid;
+    place-items: center;
+
+    background: #dbe7ff;
+    color: var(--dark-blue);
+
+    border: 4px solid white;
+    border-radius: 16px;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    overflow: hidden;
+}
+
+.group-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* GROUP INFORMATION */
+
+.group-category-tag {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: #edf3ff;
+    color: var(--dark-blue);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.group-name {
+    margin: 10px 0 6px;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.group-description {
+    min-height: 42px;
+
+    margin: 0 0 12px;
+
+    color: #68758d;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.group-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 12px 0;
+
+    border-top: 1px solid #edf1f8;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.group-open-button {
+    width: 100%;
+    padding: 11px;
+
+    background: #edf3ff;
+    color: var(--blue);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    transition: background .2s,
+                color .2s;
+}
+
+.group-open-button:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* =====================================
+   EMPTY STATES
+===================================== */
+
+.groups-empty {
+    padding: 55px 20px;
+
+    background: white;
+
+    border: 1px dashed #cddbf1;
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.groups-empty-icon {
+    display: block;
+
+    color: #9ab1d5;
+    font-size: 45px;
+
+    margin-bottom: 14px;
+}
+
+.groups-empty h3 {
+    margin: 0 0 8px;
+
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.groups-empty p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   CREATE GROUP POPUP
+===================================== */
+
+.group-dialog {
+    box-sizing: border-box;
+
+    width: 460px;
+    max-width: calc(100vw - 28px);
+    max-height: 88dvh;
+
+    padding: 23px;
+
+    background: white;
+    color: var(--text);
+
+    border: none;
+    border-radius: 18px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 15px 60px #142c6635;
+
+    animation: dialogIn .25s ease;
+}
+
+.group-dialog::backdrop {
+    background: #101b3890;
+    backdrop-filter: blur(4px);
+}
+
+@keyframes dialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.group-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.group-dialog-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 850;
+}
+
+#close-create-group {
+    width: 32px;
+    height: 32px;
+
+    background: #edf3ff;
+    color: var(--blue);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 23px;
+}
+
+/* =====================================
+   GROUP IMAGE UPLOADS
+===================================== */
+
+.group-banner-upload {
+    position: relative;
+
+    height: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #1744b5,
+        #3984f5
+    );
+
+    border-radius: 12px;
+
+    color: white;
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.group-banner-upload img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.group-banner-upload span {
+    position: relative;
+    z-index: 1;
+
+    padding: 8px 12px;
+
+    background: #102b7560;
+    color: white;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    transition: opacity .2s;
+}
+
+/* GROUP ICON UPLOAD */
+
+.group-icon-upload {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 77px;
+    height: 77px;
+
+    margin: -30px 0 18px 12px;
+
+    border: 4px solid white;
+    border-radius: 17px;
+
+    background: #dbe7ff;
+    color: var(--blue);
+
+    font-size: 30px;
+
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.group-icon-upload img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.group-icon-upload span {
+    position: relative;
+    z-index: 1;
+}
+
+/* HOVER TO UPDATE IMAGES */
+
+.group-banner-upload:has(img:not([hidden])) span,
+.group-icon-upload:has(img:not([hidden])) span {
+    opacity: 0;
+}
+
+.group-banner-upload:hover span,
+.group-icon-upload:hover span {
+    opacity: 1 !important;
+}
+
+.group-icon-upload:hover span {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: #102b7560;
+    color: white;
+}
+
+/* =====================================
+   CREATE GROUP FORM
+===================================== */
+
+#create-group-form > label:not(.group-banner-upload):not(.group-icon-upload) {
+    display: block;
+
+    color: #68758d;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    margin: 13px 0 7px;
+}
+
+#create-group-form input:not([type="file"]),
+#create-group-form textarea,
+#create-group-form select {
+    width: 100%;
+
+    padding: 12px;
+
+    background: #f7f9ff;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+#create-group-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#create-group-form input:focus,
+#create-group-form textarea:focus,
+#create-group-form select:focus {
+    border-color: var(--blue);
+}
+
+.group-privacy-description {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    margin: 8px 0;
+}
+
+#group-form-status {
+    color: var(--dark-blue);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FORM BUTTONS */
+
+.group-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.group-form-actions button {
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#cancel-create-group {
+    background: #edf3ff;
+    color: var(--muted);
+}
+
+#submit-group {
+    background: var(--blue);
+    color: white;
+}
+
+#submit-group:hover {
+    background: var(--dark-blue);
+}
+
+#submit-group:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* =====================================
+   ORIGINAL AYM NAVBAR
+===================================== */
+
+
+/* =====================================
+   ORIGINAL AYM NAVBAR
+===================================== */
+
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    background: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+/* NAVIGATION LINKS */
+
+.navbar .nav-links {
+    display: none;
+    position: absolute;
+
+    bottom: 100px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+    box-sizing: border-box;
+
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    box-shadow: 0 4px 20px #00000020;
+}
+
+.nav-links a {
+    color: #3986ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ORIGINAL SQUARE BUTTON */
+
+.aym-button {
+    width: 85px;
+    height: 85px;
+
+    background: #3986ff;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-15px);
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition: background .3s ease,
+                transform .2s ease;
+}
+
+.navbar .plus {
+    display: block;
+
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 45px;
+}
+
+.navbar .aym-label {
+    display: block;
+
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.navbar .flame {
+    display: none;
+    font-size: 45px;
+}
+
+/* TAP STATE */
+
+.navbar.active .nav-links {
+    display: flex;
+    animation: navOpen .3s ease-out;
+}
+
+.navbar.active .plus,
+.navbar.active .aym-label {
+    display: none;
+}
+
+.navbar.active .flame {
+    display: block;
+    animation: flamePop .35s ease-out;
+}
+
+.aym-button:active {
+    transform: translateY(-15px) scale(.92);
+}
+
+/* DESKTOP HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .navbar:hover .nav-links {
+        display: flex;
+        animation: navOpen .3s ease-out;
+    }
+
+    .navbar:hover .plus,
+    .navbar:hover .aym-label {
+        display: none;
+    }
+
+    .navbar:hover .flame {
+        display: block;
+        animation: flamePop .35s ease-out;
+    }
+
+}
+
+/* ANIMATIONS */
+
+@keyframes navOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes flamePop {
+
+    0% {
+        opacity: 0;
+        transform: scale(.4) rotate(-15deg);
+    }
+
+    70% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+
+}
+
+
+/* =====================================
+   BYTE MASCOT
+===================================== */
+
+.byte-mascot {
+    position: fixed;
+
+    right: 20px;
+    bottom: 12px;
+
+    z-index: 800;
+}
+
+#byte-image {
+    display: block;
+
+    width: 105px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform .25s;
+}
+
+#byte-image:hover {
+    transform: translateY(-4px);
+}
+
+.byte-speech {
+    position: absolute;
+
+    right: 0;
+    bottom: 100%;
+
+    width: max-content;
+    max-width: 190px;
+
+    padding: 10px 12px;
+
+    background: white;
+    color: var(--dark-blue);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    box-shadow: 0 4px 15px #2156d915;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .2s,
+                visibility .2s;
+}
+
+.byte-mascot:hover .byte-speech {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================
+   SETTINGS POSITION
+===================================== */
+
+.aym-settings {
+    position: fixed !important;
+
+    left: 20px !important;
+    bottom: 20px !important;
+
+    z-index: 99999 !important;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 850px) {
+
+    .groups-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        height: 58px;
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .groups-page {
+        margin-top: 14px;
+        padding: 0 12px 130px;
+    }
+
+   <section class="groups-hero">
+
+    <div class="hero-target"></div>
+
+    <div class="groups-hero-content">
+
+        <h1>Groups</h1>
+
+        <p>Discover, create and join groups.</p>
+
+        <button id="create-group"
+                class="create-group-button"
+                type="button">
+            + Create group
+        </button>
+
+    </div>
+
+</section>
+
+    .groups-hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-target {
+        right: -180px;
+    }
+
+    .groups-toolbar {
+        gap: 7px;
+    }
+
+    #group-category {
+        width: 115px;
+        min-width: 0;
+
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .group-search {
+        padding: 0 10px;
+    }
+
+    .group-tab {
+        font-size: 11px;
+        padding: 11px 4px;
+        gap: 4px;
+    }
+
+    .group-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .groups-grid {
+        gap: 9px;
+    }
+
+    .group-banner {
+        height: 85px;
+    }
+
+    .group-card-content {
+        padding: 0 10px 10px;
+    }
+
+    .group-avatar {
+        width: 54px;
+        height: 54px;
+        margin-top: -27px;
+    }
+
+    .group-name {
+        font-size: 15px;
+    }
+
+    .group-description {
+        font-size: 11px;
+    }
+
+    .group-card-meta {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .groups-empty {
+        padding: 40px 15px;
+    }
+
+    #byte-image {
+        width: 65px;
+    }
+
+    .byte-mascot {
+        right: 8px;
+    }
+
+    .aym-settings {
+        left: 10px !important;
+
+        bottom: calc(
+            12px + env(safe-area-inset-bottom)
+        ) !important;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .groups-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .group-tab {
+        font-size: 10px;
+    }
+
+}
+
+/* TOUCHSCREEN IMAGE CONTROLS */
+
+@media (hover: none) {
+
+    .group-banner-upload:active span,
+    .group-icon-upload:active span {
+        opacity: 1 !important;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+
+/* DELETE GROUP */
+
+.delete-group-button {
+    display: block;
+    width: 100%;
+
+    padding: 11px;
+    margin: 12px 0 8px;
+
+    background: #fff0f2;
+    color: #dc3545;
+
+    border: 1px solid #ffd5dc;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition: background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+}
+
+.delete-group-button:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.delete-group-button:active {
+    transform: scale(.98);
+}
+
+
+/* ENTER GROUP BUTTON */
+
+.enter-group-button {
+    display: block;
+    width: 100%;
+
+    padding: 13px;
+    margin: 12px 0 8px;
+
+    background: #3986ff;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: background .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.enter-group-button:hover {
+    background: #2156d9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #3986ff30;
+}
+
+.enter-group-button:active {
+    transform: scale(.97);
+}

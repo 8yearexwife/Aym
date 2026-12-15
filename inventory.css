@@ -1,0 +1,387 @@
+
+/* =====================================
+   AYM MY ITEMS V1
+===================================== */
+
+/* MY ITEMS BUTTON */
+
+.my-items-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    padding: 10px 15px;
+    margin-left: auto;
+
+    background: white;
+    color: #3986ff;
+
+    border: 2px solid #3986ff;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background .2s,
+                color .2s,
+                transform .2s;
+}
+
+.my-items-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.my-items-button:hover {
+    background: #3986ff;
+    color: white;
+}
+
+.my-items-button:active {
+    transform: scale(.95);
+}
+
+/* INVENTORY POPUP */
+
+.my-items-dialog {
+    width: 650px;
+    max-width: calc(100vw - 28px);
+    max-height: 85dvh;
+
+    padding: 24px;
+
+    background: white;
+    color: #19243d;
+
+    border: none;
+    border-radius: 16px;
+
+    font-family: inherit;
+    overflow-y: auto;
+
+    box-shadow: 0 15px 60px #19243d30;
+}
+
+.my-items-dialog[open] {
+    animation: inventoryOpen .25s ease;
+}
+
+.my-items-dialog::backdrop {
+    background: #101b3860;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes inventoryOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.my-items-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.my-items-header h2 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.my-items-close {
+    width: 34px;
+    height: 34px;
+
+    background: #edf3ff;
+    color: #3986ff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* CATEGORY FILTERS */
+
+.my-items-filters {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.my-items-filter {
+    padding: 9px 13px;
+
+    background: #edf3ff;
+    color: #3986ff;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.my-items-filter.active {
+    background: #3986ff;
+    color: white;
+}
+
+/* INVENTORY GRID */
+
+.my-items-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.my-item-card {
+    min-width: 0;
+
+    padding: 12px;
+
+    background: white;
+
+    border: 1px solid #e0e8f8;
+    border-radius: 11px;
+}
+
+.my-item-card.equipped {
+    border-color: #3986ff;
+    background: #f7faff;
+}
+
+/* ITEM PREVIEW */
+
+.my-item-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    height: 100px;
+
+    padding: 8px;
+
+    background: #edf3ff;
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+.my-item-preview img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+.my-item-card[data-category="marquees"]
+.my-item-preview {
+    height: 65px;
+}
+
+.my-item-card[data-category="marquees"]
+.my-item-preview img {
+    width: 100%;
+    height: auto;
+}
+
+/* ITEM INFORMATION */
+
+.my-item-name {
+    margin: 12px 0 5px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.my-item-category {
+    margin: 0 0 10px;
+
+    color: #8794aa;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.my-item-equipped {
+    margin-bottom: 10px;
+
+    color: #3986ff;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* EQUIP BUTTONS */
+
+.my-item-action {
+    width: 100%;
+
+    padding: 10px;
+
+    background: #3986ff;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.my-item-action:hover {
+    background: #2156d9;
+}
+
+.my-item-action.unequip {
+    background: #edf3ff;
+    color: #3986ff;
+}
+
+/* EMPTY INVENTORY */
+
+.my-items-empty {
+    padding: 35px 15px;
+
+    background: #f7f9ff;
+
+    border: 1px dashed #cddbf1;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.my-items-empty svg {
+    width: 45px;
+    height: 45px;
+
+    color: #a9bfe3;
+}
+
+.my-items-empty h3 {
+    margin: 12px 0 6px;
+
+    font-size: 17px;
+}
+
+.my-items-empty p {
+    color: #8794aa;
+    font-size: 12px;
+}
+
+.my-items-shop-link {
+    display: inline-block;
+
+    padding: 10px 17px;
+    margin-top: 12px;
+
+    background: #3986ff;
+    color: white;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* STATUS */
+
+.my-items-status {
+    color: #2156d9;
+    font-size: 12px;
+}
+
+.my-items-status.error {
+    color: #dc3545;
+}
+
+.my-items-dialog [hidden] {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .my-items-dialog {
+        padding: 17px;
+    }
+
+    .my-items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .my-items-button {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    .my-items-button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .my-items-dialog[open] {
+        animation: none;
+    }
+
+    .my-items-button {
+        transition: none;
+    }
+
+}
+
+/* Align MY ITEMS to the right */
+
+.my-items-button {
+    display: flex;
+    width: fit-content;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    align-self: flex-end !important;
+}

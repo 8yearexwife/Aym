@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="32" viewBox="0 0 320 32" role="img" aria-label="I hate aym! &gt;:[">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0e9"/>
+      <stop offset=".55" stop-color="#ffb9ae"/>
+      <stop offset="1" stop-color="#ff8e87"/>
+    </linearGradient>
+    <linearGradient id="exclamation" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="21">
+      <stop offset="0%" stop-color="#3986ff"/>
+      <stop offset="75%" stop-color="#3986ff"/>
+      <stop offset="75%" stop-color="#ff4054"/>
+      <stop offset="100%" stop-color="#ff4054"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="1" y="1" width="318" height="30" rx="3"/></clipPath>
+    <g id="phrase">
+      <text x="110" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="900" fill="#a52440">I hate <tspan fill="#3986ff">aym<tspan fill="url(#exclamation)">!</tspan></tspan><tspan dx="6">&gt;:[</tspan></text>
+    </g>
+    <style>@keyframes scroll { from { transform:translateX(0px); } to { transform:translateX(-220px); } } .track { animation:scroll 7s linear infinite; } @media(prefers-reduced-motion:reduce) { .track { animation:none; } }</style>
+  </defs>
+  <rect x=".5" y=".5" width="319" height="31" rx="4" fill="url(#bg)" stroke="#e16b69"/>
+  <g clip-path="url(#clip)"><g class="track"><use href="#phrase" x="0"/><use href="#phrase" x="220"/><use href="#phrase" x="440"/></g></g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="320" height="32"
+     viewBox="0 0 320 32">
+
+  <defs>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9f4"/>
+      <stop offset=".55" stop-color="#ffc4e1"/>
+      <stop offset="1" stop-color="#ffafd5"/>
+    </linearGradient>
+
+    <!-- TWO-COLOR EXCLAMATION MARK -->
+
+    <linearGradient id="exclamation"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0" y1="10"
+                    x2="0" y2="21">
+
+      <stop offset="0%" stop-color="#3986ff"/>
+      <stop offset="75%" stop-color="#3986ff"/>
+      <stop offset="75%" stop-color="#ff4054"/>
+      <stop offset="100%" stop-color="#ff4054"/>
+
+    </linearGradient>
+
+    <g id="phrase"
+       font-family="Arial, sans-serif"
+       font-size="15"
+       font-weight="900">
+
+      <text x="24" y="21" fill="#bc286b">♥</text>
+
+      <text x="48" y="21" fill="#bc286b">I love</text>
+
+      <text x="93" y="21" fill="#3986ff">aym<tspan fill="url(#exclamation)">!</tspan></text>
+
+      <text x="143" y="21" fill="#bc286b">✧</text>
+
+      <text x="165" y="21" fill="#bc286b">♡</text>
+
+      <text x="187" y="21" fill="#bc286b">♥</text>
+
+    </g>
+
+    <clipPath id="clip">
+      <rect width="320" height="32" rx="4"/>
+    </clipPath>
+
+  </defs>
+
+  <rect x=".5" y=".5"
+        width="319" height="31"
+        rx="4"
+        fill="url(#bg)"
+        stroke="#ed91bc"/>
+
+  <g clip-path="url(#clip)">
+
+    <g>
+
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        from="0 0"
+        to="-240 0"
+        dur="9s"
+        repeatCount="indefinite"/>
+
+      <use href="#phrase" x="0"/>
+      <use href="#phrase" x="240"/>
+      <use href="#phrase" x="480"/>
+
+    </g>
+
+  </g>
+
+</svg>
