@@ -1,0 +1,392 @@
+
+/* =====================================
+   AYM FRIENDS V1
+===================================== */
+
+.friends-dialog {
+    box-sizing: border-box;
+
+    width: 580px;
+    max-width: calc(100vw - 28px);
+    max-height: 85dvh;
+
+    padding: 24px;
+
+    background: white;
+    color: #19243d;
+
+    border: none;
+    border-radius: 16px;
+
+    font-family: inherit;
+
+    overflow-y: auto;
+
+    box-shadow: 0 15px 60px #19243d30;
+}
+
+.friends-dialog[open] {
+    animation: friendsOpen .25s ease;
+}
+
+.friends-dialog::backdrop {
+    background: #101b3860;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes friendsOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.friends-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.friends-dialog-header h2 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.friends-close {
+    width: 34px;
+    height: 34px;
+
+    background: #edf3ff;
+    color: #3986ff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* TABS */
+
+.friends-tabs {
+    display: flex;
+
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 18px;
+
+    background: #f2f5fc;
+    border-radius: 10px;
+}
+
+.friends-tab {
+    flex: 1;
+
+    padding: 11px 8px;
+
+    background: transparent;
+    color: #8794aa;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: background .2s,
+                color .2s;
+}
+
+.friends-tab:hover {
+    color: #3986ff;
+}
+
+.friends-tab.active {
+    background: #3986ff;
+    color: white;
+}
+
+/* SEARCH */
+
+.friends-search {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    padding: 0 13px;
+    margin-bottom: 16px;
+
+    background: white;
+
+    border: 1px solid #e0e8f8;
+    border-radius: 9px;
+}
+
+.friends-search:focus-within {
+    border-color: #3986ff;
+}
+
+.friends-search svg {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    color: #3986ff;
+}
+
+#friends-search-input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 0;
+
+    background: transparent;
+    color: #19243d;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+#friends-search-input::placeholder {
+    color: #8794aa;
+}
+
+/* SECTION HEADING */
+
+.friends-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.friends-section-heading h3 {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.friends-section-heading span {
+    color: #8794aa;
+    font-size: 11px;
+}
+
+/* USER LIST */
+
+.friends-user-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.friends-user {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 12px;
+
+    background: #f7f9ff;
+
+    border: 1px solid #e0e8f8;
+    border-radius: 10px;
+}
+
+.friends-user-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    background: #dbe7ff;
+    color: #3986ff;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    overflow: hidden;
+}
+
+.friends-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.friends-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friends-user-name {
+    margin: 0 0 4px;
+
+    color: #19243d;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.friends-user-username {
+    margin: 0;
+
+    color: #8794aa;
+    font-size: 11px;
+}
+
+.friends-user-action {
+    padding: 9px 12px;
+
+    background: #3986ff;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+/* EMPTY STATES */
+
+.friends-empty {
+    padding: 38px 18px;
+
+    background: #f7f9ff;
+
+    border: 1px dashed #cddbf1;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.friends-empty svg {
+    width: 48px;
+    height: 48px;
+
+    color: #a9bfe3;
+}
+
+.friends-empty h3 {
+    margin: 14px 0 7px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.friends-empty p {
+    margin: 0;
+
+    color: #8794aa;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* DASHBOARD BUTTON */
+
+#find-friends {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 8px;
+    padding: 10px;
+
+    background: #3986ff;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: background .2s,
+                transform .2s;
+}
+
+#find-friends:hover {
+    background: #2156d9;
+}
+
+#find-friends:active {
+    transform: scale(.97);
+}
+
+/* ACCESSIBILITY */
+
+.friends-dialog [hidden] {
+    display: none !important;
+}
+
+.friends-dialog button:focus-visible,
+#find-friends:focus-visible {
+    outline: 3px solid #90b8ff;
+    outline-offset: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .friends-dialog {
+        padding: 17px;
+    }
+
+    .friends-dialog-header h2 {
+        font-size: 21px;
+    }
+
+    .friends-tab {
+        font-size: 11px;
+    }
+
+    .friends-empty {
+        padding: 30px 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .friends-dialog[open] {
+        animation: none;
+    }
+
+}
