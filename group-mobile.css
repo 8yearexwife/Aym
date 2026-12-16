@@ -1,0 +1,364 @@
+
+/* =====================================
+   AYM MOBILE — GROUP CHAT
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100dvh;
+        background: linear-gradient(
+            160deg,
+            #dce9ff,
+            #f5f8ff 45%,
+            #eaf0ff
+        );
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        height: 58px;
+        padding: 0 14px;
+        background: #ffffffed;
+        backdrop-filter: blur(15px);
+    }
+
+    .back-to-groups {
+        padding: 9px 12px;
+        background: #edf3ff;
+        color: #3986ff;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    /* GROUP LAYOUT */
+
+    .group-page {
+        width: 100%;
+        margin: 10px auto 0;
+        padding: 0 10px 115px;
+    }
+
+    .group-header {
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #2156d910;
+    }
+
+    .group-banner {
+        height: 85px;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .group-header-content {
+        padding: 9px 12px 12px;
+        gap: 10px;
+    }
+
+    .group-avatar {
+        width: 60px;
+        height: 60px;
+        margin-top: -25px;
+        font-size: 23px;
+        border: 3px solid white;
+        border-radius: 14px;
+    }
+
+    .group-identity h1 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+
+    .group-metadata {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .group-menu-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* GROUP TABS */
+
+    .group-tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 9px 0;
+        padding: 5px;
+        gap: 4px;
+        border-radius: 13px;
+    }
+
+    .group-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .group-tab {
+        flex: 1 0 auto;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .group-tab.active,
+    .group-tab[aria-selected="true"] {
+        background: #3986ff;
+        color: white;
+        box-shadow: 0 3px 9px #3986ff25;
+    }
+
+    /* CHAT WINDOW */
+
+    .chat-panel {
+        height: calc(100dvh - 305px);
+        min-height: 340px;
+        max-height: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px #2156d910;
+    }
+
+    .chat-messages {
+        padding: 12px 10px;
+        background: linear-gradient(
+            180deg,
+            #ffffff,
+            #f5f8ff
+        );
+    }
+
+    /* PINNED MESSAGES */
+
+    .pinned-message {
+        padding: 4px 10px;
+        background: #edf3ff;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .pinned-toggle {
+        min-height: 38px;
+        font-size: 11px;
+    }
+
+    .pinned-list {
+        max-height: 130px;
+    }
+
+    /* CHAT MESSAGES */
+
+    .chat-message {
+        gap: 7px;
+        margin-bottom: 14px;
+    }
+
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .message-body {
+        min-width: 0;
+        max-width: 85%;
+    }
+
+    .message-username {
+        font-size: 11px;
+    }
+
+    .message-time {
+        font-size: 9px;
+    }
+
+    .message-bubble {
+        padding: 9px 12px;
+        font-size: 13px;
+        line-height: 1.55;
+        border-radius: 4px 14px 14px 14px;
+    }
+
+    .chat-message.own .message-bubble {
+        background: linear-gradient(
+            135deg,
+            #3986ff,
+            #2874eb
+        );
+        border-radius: 14px 4px 14px 14px;
+    }
+
+    /* SHARED IMAGES */
+
+    .message-image {
+        max-width: min(220px, 100%);
+        max-height: 240px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    /* BYTE STICKERS */
+
+    .chat-message.sticker-message .message-bubble {
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .chat-message.sticker-message .message-image {
+        width: 120px;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    /* MESSAGE ACTIONS */
+
+    .message-actions {
+        opacity: 1;
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .message-actions button {
+        min-height: 32px;
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    /* MESSAGE COMPOSER */
+
+    .composer-area {
+        padding: 9px;
+        background: white;
+        box-shadow: 0 -3px 12px #2156d908;
+    }
+
+    .chat-composer {
+        gap: 5px;
+        align-items: flex-end;
+    }
+
+    .composer-button {
+        width: 36px;
+        height: 44px;
+        background: #edf3ff;
+        border-radius: 10px;
+    }
+
+    .composer-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #message-input {
+        min-width: 0;
+        min-height: 44px;
+        max-height: 100px;
+        padding: 11px 10px;
+        background: #f2f5fc;
+        border: 1px solid #e0e8f8;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+    .send-button {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #3986ff;
+        box-shadow: 0 3px 10px #3986ff25;
+    }
+
+    /* STICKER PICKER */
+
+    .sticker-picker {
+        left: 8px;
+        width: 260px;
+        max-width: calc(100% - 16px);
+        padding: 10px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px #2156d925;
+    }
+
+    .sticker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        max-height: 180px;
+    }
+
+    /* GALLERY */
+
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 8px;
+    }
+
+    /* EDIT GROUP POPUP */
+
+    .edit-group-dialog {
+        width: calc(100vw - 24px);
+        max-height: 85dvh;
+        padding: 17px;
+        overflow-y: auto;
+        border-radius: 18px;
+    }
+
+    .edit-group-dialog input,
+    .edit-group-dialog textarea,
+    .member-search {
+        font-size: 16px;
+    }
+
+    /* ORIGINAL NAVBAR */
+
+    .navbar {
+        height: calc(60px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: #ffffffed;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 -4px 20px #2156d910;
+    }
+
+    .aym-button {
+        width: 70px;
+        height: 70px;
+        border-radius: 17px;
+        box-shadow: 0 5px 18px #3986ff35;
+    }
+
+    .navbar .plus {
+        font-size: 44px;
+        line-height: 34px;
+    }
+
+    .navbar .aym-label {
+        font-size: 16px;
+    }
+
+    .navbar .nav-links {
+        bottom: 85px;
+    }
+
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .group-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .group-tab {
+        padding: 9px 7px;
+    }
+
+    .composer-button {
+        width: 31px;
+    }
+
+    .send-button {
+        width: 40px;
+    }
+
+}

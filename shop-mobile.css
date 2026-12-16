@@ -1,0 +1,440 @@
+
+/* =====================================
+   AYM MOBILE — SHOP
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100dvh;
+        background: linear-gradient(
+            160deg,
+            #dce9ff,
+            #f5f8ff 45%,
+            #eaf0ff
+        );
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        height: 60px;
+        padding: 0 15px;
+        background: #ffffffed;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 2px 15px #2156d910;
+    }
+
+    .page-label {
+        padding: 8px 14px;
+        background: #edf3ff;
+        color: #3986ff;
+        border-radius: 9px;
+        font-weight: 800;
+    }
+
+    .shop-page {
+        margin: 12px auto 0;
+        padding: 0 12px 150px;
+    }
+
+    /* SHOP HERO */
+
+    .shop-hero {
+        padding: 18px;
+        border-radius: 20px;
+        background: linear-gradient(
+            135deg,
+            #142c66,
+            #2156d9 55%,
+            #3986ff
+        );
+        box-shadow: 0 8px 25px #2156d925;
+    }
+
+    .shop-hero-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .shop-heading h1 {
+        font-size: 29px;
+        margin-bottom: 5px;
+    }
+
+    .shop-heading p {
+        display: block;
+        font-size: 12px;
+    }
+
+    /* AMMO WALLET */
+
+    .shop-ammo {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 13px;
+        background: #ffffff18;
+    }
+
+    .shop-ammo .ammo-symbol {
+        display: grid;
+        place-items: center;
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        background: #ffffff20;
+        font-size: 27px;
+    }
+
+    #ammo-balance {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .ammo-label {
+        font-size: 10px;
+    }
+
+    /* SEARCH AND SORT */
+
+    .shop-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 8px;
+        margin: 14px 0;
+    }
+
+    .shop-search {
+        min-height: 46px;
+        border-radius: 12px;
+        padding: 0 10px;
+    }
+
+    .shop-search input {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+
+    #shop-sort {
+        width: 100%;
+        min-width: 0;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+
+    /* SHOP CATEGORIES */
+
+    .shop-categories {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .category-card {
+        min-height: 100px;
+        padding: 12px 5px;
+        gap: 8px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px #2156d908;
+    }
+
+    .category-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+    }
+
+    .category-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .category-card strong {
+        font-size: 12px;
+    }
+
+    .category-description {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    /* CATEGORY COLORS */
+
+    .category-card[data-category="stickers"] {
+        background: #e8f1ff;
+    }
+
+    .category-card[data-category="marquees"] {
+        background: #f1ebff;
+    }
+
+    .category-card[data-category="marquees"]
+    .category-icon {
+        background: #e4d8ff;
+        color: #7952cc;
+    }
+
+    .category-card[data-category="emotes"] {
+        background: #fff0f5;
+    }
+
+    .category-card[data-category="emotes"]
+    .category-icon {
+        background: #ffdeeb;
+        color: #d75d92;
+    }
+
+    .category-card[aria-pressed="true"] {
+        border-color: #3986ff;
+        box-shadow: inset 0 0 0 1px #3986ff;
+    }
+
+    /* SHOP TABS */
+
+    .shop-tabs {
+        padding: 5px;
+        border-radius: 13px;
+    }
+
+    .shop-tab {
+        min-height: 44px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .shop-section-heading {
+        margin: 18px 2px 12px;
+    }
+
+    .shop-section-heading h2 {
+        font-size: 18px;
+    }
+
+    /* PRODUCT GRID */
+
+    .shop-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .shop-item,
+    .inventory-item {
+        border-radius: 15px;
+        box-shadow: 0 4px 15px #2156d90b;
+    }
+
+    .item-preview {
+        padding: 12px;
+        background: radial-gradient(
+            circle,
+            #ffffff,
+            #dfebff
+        );
+    }
+
+    .item-content {
+        padding: 12px;
+    }
+
+    .item-name {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .item-category {
+        font-size: 9px;
+    }
+
+    .item-description {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .item-price {
+        font-size: 12px;
+    }
+
+    .item-footer {
+        gap: 8px;
+    }
+
+    .item-view-button,
+    .inventory-use-button {
+        min-height: 44px;
+        padding: 10px 13px;
+        background: #edf3ff;
+        color: #3986ff;
+        border-radius: 9px;
+    }
+
+    /* FULL-WIDTH MARQUEES */
+
+    .shop-item:has(
+        .item-category[data-category="marquees"]
+    ),
+    .inventory-item:has(
+        .item-category[data-category="marquees"]
+    ) {
+        grid-column: 1 / -1;
+    }
+
+    .shop-item:has(
+        .item-category[data-category="marquees"]
+    ) .item-preview,
+    .inventory-item:has(
+        .item-category[data-category="marquees"]
+    ) .item-preview {
+        height: 75px;
+        aspect-ratio: auto;
+        padding: 10px;
+    }
+
+    /* INVENTORY FILTERS */
+
+    .inventory-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .inventory-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .inventory-filter {
+        flex-shrink: 0;
+        min-height: 42px;
+        border-radius: 9px;
+    }
+
+    /* PURCHASE POPUPS */
+
+    .purchase-dialog,
+    .inventory-dialog {
+        width: calc(100vw - 24px);
+        max-height: 85dvh;
+        padding: 18px;
+        border-radius: 20px;
+        overflow-y: auto;
+    }
+
+    .purchase-preview {
+        height: 155px;
+        border-radius: 13px;
+    }
+
+    .purchase-header h2 {
+        font-size: 19px;
+    }
+
+    #close-purchase,
+    #close-inventory-item {
+        width: 44px;
+        height: 44px;
+    }
+
+    #purchase-name,
+    #inventory-item-name {
+        font-size: 20px;
+    }
+
+    .purchase-summary {
+        border-radius: 12px;
+    }
+
+    .purchase-actions button,
+    .equip-item-button,
+    .unequip-item-button {
+        min-height: 46px;
+        border-radius: 10px;
+    }
+
+    /* EMPTY STATES */
+
+    .shop-empty {
+        padding: 28px 14px;
+        background: #ffffffc9;
+        border-radius: 16px;
+    }
+
+    /* ORIGINAL NAVBAR */
+
+    .navbar {
+        height: calc(
+            70px + env(safe-area-inset-bottom)
+        );
+        padding-bottom: env(safe-area-inset-bottom);
+        background: #ffffffed;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 -4px 20px #2156d910;
+    }
+
+    .aym-button {
+        box-shadow: 0 6px 22px #3986ff50;
+    }
+
+    /* BYTE */
+
+    #byte-image {
+        width: 58px;
+    }
+
+    .byte-mascot {
+        right: 10px;
+        bottom: calc(
+            12px + env(safe-area-inset-bottom)
+        );
+    }
+
+    .byte-speech {
+        max-width: 145px;
+        font-size: 11px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    .category-description {
+        display: none;
+    }
+
+    .item-content {
+        padding: 9px;
+    }
+
+    .item-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .topbar,
+    .navbar,
+    .shop-ammo {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .topbar,
+    .navbar {
+        background: #ffffff;
+    }
+
+    .shop-item,
+    .inventory-item,
+    .category-card {
+        transform: none;
+        filter: none;
+    }
+
+}

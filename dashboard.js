@@ -94,6 +94,7 @@ postForm.addEventListener("submit", function (event) {
     setupReaction(reaction);
 
     feed.prepend(post);
+    window.AymBounties?.record("post");
 
     postForm.reset();
     clearImage();
@@ -414,6 +415,12 @@ feed.addEventListener("click", function (event) {
         });
 
         saveItems(saved);
+        if (getSaved().some(item => item.id === id)) {
+
+    window.AymBounties?.record("fire", id);
+
+}
+
 
     });
 

@@ -1,0 +1,353 @@
+
+/* =====================================
+   AYM MOBILE — PROFILES
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100dvh;
+        background: linear-gradient(
+            160deg,
+            #dce9ff,
+            #f5f8ff 50%,
+            #eaf0ff
+        );
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        height: 60px;
+        padding: 0 15px;
+        background: #ffffffed;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 2px 15px #2156d910;
+    }
+
+    .back {
+        padding: 9px 12px;
+        background: #edf3ff;
+        color: #3986ff;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    /* PROFILE CONTAINER */
+
+    .profile {
+        width: 100%;
+        margin: 12px auto 90px;
+        padding: 0 12px;
+    }
+
+    .identity {
+        border-radius: 20px;
+        border: 1px solid #dce6f8;
+        box-shadow: 0 6px 25px #2156d914;
+    }
+
+    /* BANNER */
+
+    .banner {
+        height: clamp(125px, 36vw, 200px);
+        padding: 15px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .banner-target {
+        width: 280px;
+        height: 280px;
+        right: -70px;
+        top: -70px;
+    }
+
+    /* PROFILE PICTURE */
+
+    .avatar-wrapper {
+        margin-top: -38px;
+    }
+
+    .avatar {
+        width: 84px;
+        height: 84px;
+        border: 4px solid white;
+        font-size: 30px;
+        box-shadow: 0 3px 12px #19243d15;
+    }
+
+    .avatar-wrapper .avatar {
+        margin-top: 0;
+    }
+
+    /* PROFILE INFORMATION */
+
+    .profile-info {
+        padding: 0 15px 15px;
+        display: flow-root;
+    }
+
+    .profile-info h1 {
+        margin-top: 12px;
+        font-size: 23px;
+        max-width: 100%;
+        line-height: 1.2;
+    }
+
+    .profile-info .handle {
+        font-size: 12px;
+        color: #8794aa;
+    }
+
+    .profile-info .bio {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 12px 0 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-info .bio:empty {
+        display: none;
+    }
+
+    .profile-info .meta {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    /* EDIT PROFILE */
+
+    .profile-actions {
+        top: 12px;
+        right: 14px;
+    }
+
+    .profile-actions .primary {
+        min-height: 38px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 12px;
+        background: #3986ff;
+    }
+
+    /* MY ITEMS */
+
+    .profile-info .my-items-button {
+        margin-top: 12px;
+        min-height: 40px;
+        padding: 9px 13px;
+        border-radius: 9px;
+        font-size: 11px;
+    }
+
+    /* MARQUEES */
+
+    .profile-marquee {
+        height: 32px;
+        background-size: auto 32px;
+    }
+
+    /* Prevent avatar overlapping
+       an equipped marquee. */
+
+    .profile-marquee:not([hidden])
+    + .profile-info .avatar-wrapper {
+        margin-top: 10px;
+    }
+
+    .profile-marquee:not([hidden])
+    + .profile-info .avatar {
+        margin-top: 0;
+    }
+
+    /* PROFILE TABS */
+
+    .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding: 7px;
+        background: #f5f8ff;
+        overflow-x: auto;
+    }
+
+    .tabs button {
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 4px;
+        border: none;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .tabs button[aria-selected="true"] {
+        background: #3986ff;
+        color: white;
+        box-shadow: 0 3px 10px #3986ff25;
+    }
+
+    .tabs button[aria-selected="true"] .tab-count {
+        background: #ffffff30;
+        color: white;
+    }
+
+    /* AYMS GALLERY */
+
+    .section-head {
+        margin: 20px 3px 10px;
+    }
+
+    .section-head h2 {
+        font-size: 17px;
+    }
+
+    .gallery {
+        columns: 2;
+        column-gap: 9px;
+    }
+
+    .aym {
+        margin-bottom: 9px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px #2156d910;
+    }
+
+    /* GROUPS AND FRIENDSLIST */
+
+    .group-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .group {
+        padding: 12px;
+        border-radius: 13px;
+    }
+
+    .group-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .group h3 {
+        overflow-wrap: anywhere;
+    }
+
+    /* EMPTY STATES */
+
+    .empty {
+        padding: 28px 16px;
+        margin-top: 12px;
+        border: 1px dashed #cad8f1;
+        background: #ffffffc9;
+        border-radius: 15px;
+    }
+
+    .empty h2 {
+        font-size: 16px;
+    }
+
+    .empty p {
+        font-size: 12px;
+    }
+
+    /* EDIT PROFILE POPUP */
+
+    #edit-profile-dialog {
+        width: calc(100vw - 24px);
+        max-height: 85dvh;
+        padding: 18px;
+        overflow-y: auto;
+        border-radius: 20px;
+    }
+
+    #edit-profile-form input,
+    #edit-profile-form textarea {
+        font-size: 16px;
+    }
+
+    #cancel-edit {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* MY ITEMS POPUP */
+
+    .my-items-dialog {
+        width: calc(100vw - 24px);
+        max-height: 85dvh;
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .my-items-header h2 {
+        font-size: 20px;
+    }
+
+    .my-items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .my-item-card {
+        padding: 9px;
+    }
+
+    .my-item-card[data-category="marquees"] {
+        grid-column: 1 / -1;
+    }
+
+    .my-items-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .my-items-filter,
+    .my-item-action {
+        min-height: 44px;
+    }
+
+    .my-item-name {
+        font-size: 12px;
+    }
+
+}
+
+/* TOUCHSCREEN IMAGE EDITING */
+
+@media (max-width: 768px) and (hover: none) {
+
+    .update-pfp,
+    .update-banner {
+        inset: auto 0 0 auto;
+        width: auto;
+        height: auto;
+        padding: 7px 10px;
+        border-radius: 8px;
+        background: #142c66d9;
+        font-size: 10px;
+        opacity: 1;
+        min-height: 32px;
+    }
+
+    .update-banner {
+        right: 8px;
+        bottom: 8px;
+        min-height: 38px;
+    }
+
+}
+
+@media (max-width: 340px) {
+
+    .my-items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs button {
+        font-size: 11px;
+    }
+
+}

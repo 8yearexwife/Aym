@@ -982,9 +982,24 @@ function awardChatAmmo() {
             messageCount % MESSAGE_TARGET === 0
         ) {
 
-            awardChatAmmo();
+           if (!success) return;
 
-        }
+// BOUNTY PROGRESS
+
+if (eligible) {
+    window.AymBounties?.record("message");
+}
+
+// GROUP CHAT AMMO REWARD
+
+if (
+    eligible &&
+    messageCount % MESSAGE_TARGET === 0
+) {
+
+    awardChatAmmo();
+
+}
 
         if (!success) return;
 
