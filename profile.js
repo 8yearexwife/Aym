@@ -652,3 +652,125 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Aym Marquee System loaded.");
 
 });
+
+
+// =====================================
+// AYM PROFILE GROUP SYNCHRONIZATION
+// =====================================
+
+(() => {
+
+    const grid = document.getElementById("groups-grid");
+    const empty = document.getElementById("groups-empty");
+
+    if (!grid || !empty) return;
+
+    function renderProfileGroups() {
+
+        grid.replaceChildren();
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        if (params.get("me") !== "1") {
+
+            empty.hidden = false;
+            return;
+
+        }
+
+        let groups = [];
+
+        try {
+
+            groups = JSON.parse(
+                localStorage.getItem("aym-groups")
+            ) || [];
+
+        } catch {
+
+            groups = [];
+
+        }
+
+        if (!Array.isArray(groups)) groups = [];
+
+        const joined = groups.filter(group =>
+            group.joined || group.role === "owner"
+        );
+
+        empty.hidden = joined.length > 0;
+
+        joined.forEach(group => {
+
+            const card = document.createElement("a");
+
+            card.className = "group profile-group-card";
+
+            card.href = "group.html?id=" +
+                encodeURIComponent(group.id);
+
+            const icon = document.createElement("div");
+
+            icon.className = "group-icon";
+
+            if (group.icon) {
+
+                const image = document.createElement("img");
+
+                image.src = group.icon;
+                image.alt = group.name;
+
+                icon.appendChild(image);
+
+            } else {
+
+                icon.textContent =
+                    group.name.charAt(0).toUpperCase();
+
+            }
+
+            const info = document.createElement("div");
+
+            const name = document.createElement("h3");
+
+            name.textContent = group.name;
+
+            const details = document.createElement("p");
+
+            const members = group.members || 1;
+
+            details.textContent =
+                members +
+                (members === 1 ? " member" : " members") +
+                (group.role === "owner" ? " · Owner" : "");
+
+            info.append(name, details);
+
+            card.append(icon, info);
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+    document.getElementById("tab-groups")
+        ?.addEventListener("click", renderProfileGroups);
+
+    window.addEventListener("pageshow", renderProfileGroups);
+
+    window.addEventListener("storage", event => {
+
+        if (event.key === "aym-groups" || event.key === null) {
+
+            renderProfileGroups();
+
+        }
+
+    });
+
+    renderProfileGroups();
+
+})();

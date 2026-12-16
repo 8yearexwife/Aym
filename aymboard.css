@@ -1692,3 +1692,87 @@ body {
 .dashboard-group:hover .dashboard-group-arrow {
     transform: translateX(3px);
 }
+
+
+/* FIRED AYMS */
+
+#open-fired {
+    width: 100%;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.fired-dialog {
+    box-sizing: border-box;
+    width: 580px;
+    max-width: calc(100vw - 28px);
+    max-height: 80dvh;
+    padding: 20px;
+    border: none;
+    border-radius: 16px;
+    background: white;
+    color: #19243d;
+    overflow-y: auto;
+}
+
+.fired-dialog::backdrop {
+    background: #19243d70;
+    backdrop-filter: blur(5px);
+}
+
+.fired-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.fired-header h2 {
+    margin: 0;
+}
+
+#fired-grid {
+    columns: 2;
+    column-gap: 12px;
+}
+
+.fired-card {
+    break-inside: avoid;
+    background: #f2f5fc;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.fired-card h3 {
+    font-size: 13px;
+    color: #3986ff;
+}
+
+.fired-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.fired-card button,
+#close-fired {
+    background: #e0e8f8;
+    color: #3986ff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.fire-button.saved {
+    background: #fff0e1;
+    color: #f07825;
+}
+
+@media (max-width: 500px) {
+    #fired-grid {
+        columns: 1;
+    }
+}

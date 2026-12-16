@@ -281,13 +281,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            if (file.size > 1024 * 1024) {
+                    const maxSize = allowGif
+                ? 5 * 1024 * 1024
+                : 1024 * 1024;
 
-                reject(new Error("Images must be 1 MB or smaller."));
+            if (file.size > maxSize) {
+                reject(new Error(
+                    `Images must be ${allowGif ? 5 : 1} MB or smaller.`
+                ));
                 return;
-
             }
-
             const reader = new FileReader();
 
             reader.onload = () => resolve(reader.result);
@@ -858,6 +861,63 @@ editForm.addEventListener("submit", event => {
         cancelReply
     );
 
+
+// =====================================
+// GROUP CHAT AMMO REWARDS
+// =====================================
+
+const AMMO_REWARD = 5;
+const MESSAGE_TARGET = 50;
+
+let ammoRewardTimer;
+
+function awardChatAmmo() {
+
+    try {
+
+        const legacy = readStorage("aym-economy", {});
+
+        const stored = Number(
+            localStorage.getItem("aymAmmo") ??
+            legacy.ammo ??
+            0
+        );
+
+        const balance =
+            Number.isSafeInteger(stored) && stored >= 0
+                ? stored
+                : 0;
+
+        localStorage.setItem(
+            "aymAmmo",
+            String(balance + AMMO_REWARD)
+        );
+
+        const reward = $("ammo-reward");
+
+        clearTimeout(ammoRewardTimer);
+
+        reward.hidden = true;
+
+        // Restart the animation.
+        void reward.offsetWidth;
+
+        reward.hidden = false;
+
+        ammoRewardTimer = setTimeout(() => {
+
+            reward.hidden = true;
+
+        }, 2000);
+
+    } catch (error) {
+
+        console.error("Unable to award Ammo:", error);
+
+    }
+
+}
+
     // =====================================
     // SEND MESSAGE
     // =====================================
@@ -894,13 +954,37 @@ editForm.addEventListener("submit", event => {
 
         };
 
+        
+        const latestChat = readStorage(CHAT_KEY, chat);
+
+        const previousCount =
+            Number(latestChat.ammoMessageCount) || 0;
+
+        const eligible = text.length > 0;
+
+        const messageCount =
+            previousCount + (eligible ? 1 : 0);
+
         const success = saveChat({
 
-            ...chat,
+            ...latestChat,
 
-            messages: [...chat.messages, message]
+            ammoMessageCount: messageCount,
+
+            messages: [...latestChat.messages, message]
 
         });
+
+        if (!success) return;
+
+        if (
+            eligible &&
+            messageCount % MESSAGE_TARGET === 0
+        ) {
+
+            awardChatAmmo();
+
+        }
 
         if (!success) return;
 
@@ -981,6 +1065,11 @@ editForm.addEventListener("submit", event => {
         // ALL CURRENT LOCAL MESSAGES BELONG TO YOU
 
         element.classList.add("own");
+        if (message.stickerId) {
+
+    element.classList.add("sticker-message");
+
+}
 
         const avatar = element.querySelector(
             ".message-avatar"
@@ -1514,8 +1603,8 @@ function jumpToPinned(messageId) {
         grid.replaceChildren();
 
         const images = chat.messages.filter(
-            message => message.image
-        );
+    message => message.image && !message.stickerId
+);
 
         $("gallery-empty").hidden = images.length > 0;
 
@@ -1610,10 +1699,243 @@ function jumpToPinned(messageId) {
     // FUTURE STICKER PICKER
     // =====================================
 
-    $("sticker-button").disabled = true;
+   
+// =====================================
+// BYTE STICKER SYSTEM
+// =====================================
 
-    $("sticker-button").title =
-        "Stickers are coming soon";
+const stickerCatalog = [
+
+    {
+        id: "sticker-001",
+        name: "Byte Says Hi!",
+        image: "byte-hi.png"
+    },
+
+    {
+        id: "sticker-002",
+        name: "Byte Loves You",
+        image: "byte-love.png"
+    },
+
+    {
+        id: "sticker-003",
+        name: "Byte LOL",
+        image: "byte-lol.png"
+    }
+
+];
+
+const stickerButton = $("sticker-button");
+const stickerPicker = $("sticker-picker");
+const stickerGrid = $("sticker-grid");
+
+stickerButton.disabled = false;
+stickerButton.title = "Send a sticker";
+
+stickerButton.setAttribute("aria-expanded", "false");
+stickerButton.setAttribute("aria-controls", "sticker-picker");
+
+function getOwnedStickers() {
+
+    const inventory = readStorage("aym-inventory", {});
+
+    const owned = Array.isArray(inventory.owned)
+        ? inventory.owned
+        : [];
+
+    return stickerCatalog.filter(sticker =>
+        owned.includes(sticker.id)
+    );
+
+}
+
+function closeStickerPicker() {
+
+    stickerPicker.hidden = true;
+
+    stickerButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+function renderStickers() {
+
+    stickerGrid.replaceChildren();
+
+    const stickers = getOwnedStickers();
+
+    if (!stickers.length) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "sticker-empty";
+
+        const text = document.createElement("p");
+
+        text.textContent = "You don't own any stickers yet.";
+
+        const link = document.createElement("a");
+
+        link.href = "shop.html";
+        link.textContent = "Visit Shop";
+
+        empty.append(text, link);
+
+        stickerGrid.appendChild(empty);
+
+        return;
+
+    }
+
+    stickers.forEach(sticker => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.title = sticker.name;
+
+        button.setAttribute("aria-label", sticker.name);
+
+        const image = document.createElement("img");
+
+        image.src = sticker.image;
+        image.alt = sticker.name;
+
+        button.appendChild(image);
+
+        button.addEventListener("click", () => {
+
+            sendSticker(sticker);
+
+        });
+
+        stickerGrid.appendChild(button);
+
+    });
+
+}
+
+function sendSticker(sticker) {
+
+    // Verify ownership before sending.
+
+    if (!getOwnedStickers().some(
+        item => item.id === sticker.id
+    )) {
+
+        renderStickers();
+        return;
+
+    }
+
+    const currentGroups = readStorage(GROUPS_KEY, []);
+
+    const currentGroup = currentGroups.find(
+        item => item.id === groupId
+    );
+
+    if (!currentGroup ||
+        (!currentGroup.joined &&
+         currentGroup.role !== "owner")) {
+
+        closeStickerPicker();
+        return;
+
+    }
+
+    const latestChat = readStorage(CHAT_KEY, chat);
+
+    const message = {
+
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2, 9),
+
+        author: profile.name || "You",
+
+        avatar: profile.avatar || "",
+
+        text: "",
+
+        image: sticker.image,
+
+        stickerId: sticker.id,
+
+        replyTo,
+
+        liked: false,
+
+        createdAt: new Date().toISOString()
+
+    };
+
+    const success = saveChat({
+
+        ...latestChat,
+
+        messages: [...latestChat.messages, message]
+
+    });
+
+    if (!success) return;
+
+    closeStickerPicker();
+
+    cancelReply();
+
+    renderMessages(true);
+
+    renderGallery();
+
+}
+
+stickerButton.addEventListener("click", () => {
+
+    if (!stickerPicker.hidden) {
+
+        closeStickerPicker();
+        return;
+
+    }
+
+    renderStickers();
+
+    stickerPicker.hidden = false;
+
+    stickerButton.setAttribute(
+        "aria-expanded",
+        "true"
+    );
+
+});
+
+document.addEventListener("click", event => {
+
+    if (
+
+        !stickerPicker.contains(event.target) &&
+
+        !stickerButton.contains(event.target)
+
+    ) {
+
+        closeStickerPicker();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeStickerPicker();
+
+    }
+
+});
 
     // =====================================
     // ORIGINAL AYM NAVBAR

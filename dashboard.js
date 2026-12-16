@@ -190,6 +190,278 @@ feed.addEventListener("click", function (event) {
 
 });
 
+// =====================================
+// AYM FIRE! — SAVED AYMS
+// =====================================
+
+(() => {
+
+    const KEY = "aym-fired-posts";
+
+    function getSaved() {
+
+        try {
+
+            const items = JSON.parse(
+                localStorage.getItem(KEY) || "[]"
+            );
+
+            return Array.isArray(items) ? items : [];
+
+        } catch {
+
+            return [];
+
+        }
+
+    }
+
+    // Give existing posts stable identifiers.
+
+    feed.querySelectorAll(".aym-post")
+        .forEach((post, index) => {
+
+            post.dataset.fireId = "initial-" + index;
+
+        });
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "side-button";
+    button.id = "open-fired";
+    button.textContent = "🔥 Fired Ayms";
+
+    document.querySelector(".mini-profile").after(button);
+
+    const dialog = document.createElement("dialog");
+
+    dialog.className = "fired-dialog";
+
+    dialog.innerHTML = `
+        <div class="fired-header">
+            <h2>🔥 Fired Ayms</h2>
+            <button type="button" id="close-fired">×</button>
+        </div>
+        <div id="fired-grid"></div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    const grid = dialog.querySelector("#fired-grid");
+
+    function refreshFireButtons() {
+
+        const saved = getSaved();
+
+        feed.querySelectorAll(".aym-post").forEach(post => {
+
+            const fire = post.querySelector(".fire-button");
+
+            if (!fire) return;
+
+            const active = saved.some(
+                item => item.id === post.dataset.fireId
+            );
+
+            fire.classList.toggle("saved", active);
+
+            fire.textContent = active
+                ? "🔥 Fired!"
+                : "🔥 Fire!";
+
+            fire.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+        button.textContent =
+            `🔥 Fired Ayms (${saved.length})`;
+
+    }
+
+    function saveItems(items) {
+
+        try {
+
+            localStorage.setItem(
+                KEY,
+                JSON.stringify(items)
+            );
+
+            refreshFireButtons();
+            renderSaved();
+
+        } catch {
+
+            alert("Unable to save. Browser storage may be full.");
+
+        }
+
+    }
+
+    function renderSaved() {
+
+        grid.replaceChildren();
+
+        const saved = getSaved();
+
+        if (!saved.length) {
+
+            grid.textContent = "No Fired Ayms yet.";
+            return;
+
+        }
+
+        saved.forEach(item => {
+
+            const card = document.createElement("article");
+
+            card.className = "fired-card";
+
+            const name = document.createElement("h3");
+            name.textContent = item.author;
+
+            card.appendChild(name);
+
+            if (item.image) {
+
+                const image = document.createElement("img");
+
+                image.src = item.image;
+                image.alt = "Saved Aym";
+
+                card.appendChild(image);
+
+            }
+
+            if (item.text) {
+
+                const text = document.createElement("p");
+
+                text.textContent = item.text;
+
+                card.appendChild(text);
+
+            }
+
+            const remove = document.createElement("button");
+
+            remove.type = "button";
+            remove.textContent = "Unfire";
+
+            remove.addEventListener("click", () => {
+
+                saveItems(getSaved().filter(
+                    post => post.id !== item.id
+                ));
+
+            });
+
+            card.appendChild(remove);
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+    feed.addEventListener("click", event => {
+
+        const fire = event.target.closest(".fire-button");
+
+        if (!fire) return;
+
+        const post = fire.closest(".aym-post");
+
+        if (!post) return;
+
+        if (!post.dataset.fireId) {
+
+            post.dataset.fireId =
+                Date.now() + "-" +
+                Math.random().toString(36).slice(2);
+
+        }
+
+        const id = post.dataset.fireId;
+
+        const saved = getSaved();
+
+        if (saved.some(item => item.id === id)) {
+
+            saveItems(saved.filter(item => item.id !== id));
+
+            return;
+
+        }
+
+        saved.unshift({
+
+            id,
+
+            author: post.querySelector("h3")?.textContent || "",
+
+            text: post.querySelector("p")?.textContent || "",
+
+            image: post.querySelector("img")
+                ?.getAttribute("src") || "",
+
+            savedAt: new Date().toISOString()
+
+        });
+
+        saveItems(saved);
+
+    });
+
+    button.addEventListener("click", () => {
+
+        renderSaved();
+
+        if (!dialog.open) dialog.showModal();
+
+    });
+
+    dialog.querySelector("#close-fired")
+        .addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", event => {
+
+        if (event.target === dialog) {
+
+            const rect = dialog.getBoundingClientRect();
+
+            if (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ) dialog.close();
+
+        }
+
+    });
+
+    window.addEventListener("pageshow", refreshFireButtons);
+
+    window.addEventListener("storage", event => {
+
+        if (event.key === KEY || event.key === null) {
+
+            refreshFireButtons();
+            renderSaved();
+
+        }
+
+    });
+
+    refreshFireButtons();
+
+})();
+
 const imageInput = document.querySelector("#post-image");
 const imagePreview = document.querySelector("#image-preview");
 const previewImage = document.querySelector("#preview-image");
@@ -738,3 +1010,21 @@ setInterval(checkSupplyDrop, 30000);
     });
 
 })();
+
+// AMMO BALANCE SYNCHRONIZATION
+
+window.addEventListener("pageshow", updateAmmo);
+
+window.addEventListener("storage", event => {
+
+    if (
+        event.key === "aymAmmo" ||
+        event.key === "aym-economy" ||
+        event.key === null
+    ) {
+
+        updateAmmo();
+
+    }
+
+});

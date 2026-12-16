@@ -940,3 +940,31 @@ dialog p {
 .profile-marquee[hidden] {
     display: none !important;
 }
+
+/* PROFILE GROUP CARDS */
+
+.profile-group-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s;
+}
+
+.profile-group-card:hover {
+    transform: translateY(-3px);
+    border-color: #3986ff;
+}
+
+.profile-group-card .group-icon {
+    overflow: hidden;
+}
+
+.profile-group-card .group-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#groups-empty[hidden] {
+    display: none !important;
+}
