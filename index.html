@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1635FF">
+
+    <title>aym. | Social unlocked.</title>
+
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+    <main class="entry-layout">
+
+        <!-- LEFT BRAND PANEL -->
+        <section class="brand-panel">
+
+            <div class="brand">
+                <div class="logo">
+                    aym<span class="logo-dot"></span>
+                </div>
+
+                <p class="tagline">Social unlocked.</p>
+            </div>
+
+            <div class="brand-divider"></div>
+
+            <div class="player-heading">
+                <h1>PLAYER<br>ONE,</h1>
+
+                <span id="player-prompt">
+                    ENTER PASSKEY.
+                </span>
+            </div>
+
+            <p class="brand-description">
+                A social space for gamers,
+                creators and friends.
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT ACCESS PANEL -->
+        <section class="entry-panel">
+
+            <!-- TOP NAVIGATION -->
+           <nav class="entry-nav">
+
+    <a href="about.html" id="about-btn">
+        About
+    </a>
+
+    <a href="updates.html" id="features-btn">
+        Updates
+    </a>
+
+    <a href="cg.html" id="community-btn">
+        Community Guidelines
+    </a>
+
+</nav>
+
+
+            <div class="entry-content">
+
+                <!-- PASSKEY GATE -->
+                <section class="access-card" id="access-card">
+
+                    <header class="card-header">
+
+                        <svg class="lock-icon"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.5"
+                             aria-hidden="true">
+
+                            <rect x="4" y="10"
+                                  width="16" height="12" rx="2"/>
+
+                            <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                            <path d="M12 15v3"/>
+
+                        </svg>
+
+                        <h2 id="access-status">
+                            SYSTEM LOCKED
+                        </h2>
+
+                    </header>
+
+
+                    <div class="sequence-area">
+
+                        <h3>ENTER SEQUENCE</h3>
+
+                        <div class="sequence-slots"
+                             id="sequence-slots"
+                             aria-label="Passkey progress">
+
+                            <span class="sequence-slot">—</span>
+                            <span class="sequence-slot">—</span>
+                            <span class="sequence-slot">—</span>
+                            <span class="sequence-slot">—</span>
+                            <span class="sequence-slot">—</span>
+
+                        </div>
+
+                        <!-- MOBILE PASSKEY INPUT -->
+                        <input
+                            type="text"
+                            id="mobile-passkey"
+                            class="mobile-passkey"
+                            placeholder="Enter passkey"
+                            aria-label="Mobile passkey"
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            maxlength="4"
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <!-- PASSKEY INSTRUCTIONS -->
+                    <div class="sequence-instructions">
+
+                        <div class="instruction desktop-instruction">
+                            <span class="device-icon">▣</span>
+
+                            <div>
+                                <strong>DESKTOP:</strong>
+                                <p>↑ ↓ A B SPACE</p>
+                            </div>
+                        </div>
+
+                        <div class="instruction mobile-instruction">
+                            <span class="device-icon">▯</span>
+
+                            <div>
+                                <strong>MOBILE:</strong>
+                                <p>12AB ENTER</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <p id="access-message"
+                       class="access-message"
+                       aria-live="polite"></p>
+
+                    <button type="button"
+                            class="primary-btn"
+                            id="unlock-btn">
+
+                        UNLOCK ACCESS →
+
+                    </button>
+
+                    <button type="button"
+                            class="text-btn"
+                            id="returning-user-btn">
+
+                        Already a player? Log in
+
+                    </button>
+
+                </section>
+
+
+                <!-- AUTHENTICATION PANEL -->
+                <section class="access-card auth-card"
+                         id="auth-card" hidden>
+
+                    <header class="card-header">
+                        <h2>ACCESS GRANTED</h2>
+                    </header>
+
+                    <div class="auth-tabs">
+
+                        <button type="button"
+                                class="auth-tab active"
+                                id="login-tab">
+                            LOG IN
+                        </button>
+
+                        <button type="button"
+                                class="auth-tab"
+                                id="signup-tab">
+                            SIGN UP
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOGIN FORM -->
+                    <form id="login-form">
+
+                        <label for="login-email">
+                            EMAIL
+                        </label>
+
+                        <input type="email"
+                               id="login-email"
+                               autocomplete="email"
+                               required>
+
+                        <label for="login-password">
+                            PASSWORD
+                        </label>
+
+                        <input type="password"
+                               id="login-password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="submit"
+                                class="primary-btn">
+                            LOG IN →
+                        </button>
+
+                        <button type="button"
+                                class="text-btn"
+                                id="forgot-password-btn">
+                            Forgot password?
+                        </button>
+
+                    </form>
+
+
+                    <!-- SIGNUP FORM -->
+                    <form id="signup-form" hidden>
+
+                        <label for="signup-username">
+                            USERNAME
+                        </label>
+
+                        <input type="text"
+                               id="signup-username"
+                               autocomplete="username"
+                               required>
+
+                        <label for="signup-email">
+                            EMAIL
+                        </label>
+
+                        <input type="email"
+                               id="signup-email"
+                               autocomplete="email"
+                               required>
+
+                        <label for="signup-password">
+                            PASSWORD
+                        </label>
+
+                        <input type="password"
+                               id="signup-password"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+
+                        <button type="submit"
+                                class="primary-btn">
+                            CREATE ACCOUNT →
+                        </button>
+
+                    </form>
+
+                    <p id="auth-message"
+                       aria-live="polite"></p>
+
+                </section>
+
+            </div>
+
+
+            <!-- BYTE MASCOT -->
+            <div class="byte-container" id="byte-container">
+
+                <div class="byte-speech" id="byte-speech" hidden>
+                    Ready to dive in?
+                </div>
+
+                <img id="byte-image"
+                     alt="Byte, Aym's robotic shark mascot"
+                     hidden>
+
+            </div>
+
+
+            <footer class="entry-footer">
+                <span>aym 2026</span>
+                <span>V1.0</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

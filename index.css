@@ -1,0 +1,696 @@
+
+/* =========================
+   AYM — INDEX STYLESHEET
+   ========================= */
+
+:root {
+    --blue: #1635ff;
+    --white: #f8f8f6;
+    --black: #101010;
+    --red: #ff2424;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--blue);
+    color: var(--black);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 4px;
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+
+.entry-layout {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    min-height: 100dvh;
+}
+
+/* LEFT BRAND PANEL */
+
+.brand-panel {
+    background: var(--white);
+    position: relative;
+    padding: 55px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0 -45px 0 0;
+    background: var(--white);
+    clip-path: polygon(
+        0 0,
+        88% 0,
+        100% 51%,
+        88% 100%,
+        0 100%
+    );
+    z-index: -1;
+}
+
+/* =========================
+   LOGO
+   ========================= */
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(65px, 8vw, 135px);
+    font-weight: 900;
+    letter-spacing: -8px;
+    line-height: 1;
+}
+
+.logo-dot {
+    display: inline-block;
+    width: 0.25em;
+    height: 0.25em;
+    background: var(--red);
+    border-radius: 50%;
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+.tagline {
+    font-size: clamp(18px, 2vw, 30px);
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.brand-divider {
+    width: 75px;
+    height: 7px;
+    background: var(--blue);
+    margin: 40px 0;
+}
+
+/* =========================
+   PLAYER ONE HEADING
+   ========================= */
+
+.player-heading h1 {
+    font-size: clamp(45px, 5.5vw, 95px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -3px;
+    line-height: 0.98;
+}
+
+#player-prompt {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(18px, 2.2vw, 34px);
+    padding: 10px 15px;
+    margin-top: 15px;
+    transform: skew(-6deg);
+}
+
+.brand-description {
+    max-width: 330px;
+    margin-top: 30px;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* =========================
+   RIGHT PANEL
+   ========================= */
+
+.entry-panel {
+    background: var(--blue);
+    min-width: 0;
+    min-height: 100dvh;
+    padding: 25px 40px 20px 65px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* =========================
+   NAVIGATION LINKS
+   ========================= */
+
+.entry-nav {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+    padding: 15px 0;
+    border-bottom: 2px solid white;
+}
+
+.entry-nav a {
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.entry-nav a:visited {
+    color: white;
+}
+
+.entry-nav a:hover {
+    opacity: 0.65;
+}
+
+/* =========================
+   CENTRAL CONTENT
+   ========================= */
+
+.entry-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 45px 0;
+}
+
+/* =========================
+   ACCESS CARD
+   ========================= */
+
+.access-card {
+    background: var(--white);
+    border: 3px solid var(--black);
+    border-radius: 18px;
+    box-shadow: 10px 10px 0 var(--black);
+    padding: 30px;
+    width: 100%;
+    max-width: 620px;
+    animation: card-appear 0.4s ease;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #999;
+}
+
+.card-header h2 {
+    font-size: clamp(22px, 2.5vw, 36px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.lock-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+/* =========================
+   PASSKEY SEQUENCE
+   ========================= */
+
+.sequence-area {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.sequence-area h3 {
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.sequence-slots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sequence-slot {
+    width: 55px;
+    height: 60px;
+    border: 3px solid var(--black);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    transition: all 0.15s ease;
+}
+
+.sequence-slot.filled {
+    background: var(--blue);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.sequence-slot.error {
+    background: var(--red);
+    color: white;
+}
+
+/* =========================
+   MOBILE PASSKEY INPUT
+   ========================= */
+
+.mobile-passkey {
+    width: 100%;
+    margin-top: 18px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+/* =========================
+   PASSKEY INSTRUCTIONS
+   ========================= */
+
+.sequence-instructions {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 12px 0 25px;
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instruction + .instruction {
+    border-left: 2px solid #bbb;
+    padding-left: 25px;
+}
+
+.instruction strong {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.instruction p {
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.device-icon {
+    font-size: 30px;
+}
+
+/* =========================
+   PRIMARY BUTTONS
+   ========================= */
+
+.primary-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--blue);
+    color: white;
+    border: 2px solid var(--black);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--black);
+    font-size: 18px;
+    font-weight: 900;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.primary-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+.primary-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.text-btn {
+    display: block;
+    margin: 18px auto 0;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.text-btn:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   STATUS MESSAGES
+   ========================= */
+
+.access-message,
+#auth-message {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.access-message:not(:empty),
+#auth-message:not(:empty) {
+    margin: 12px 0;
+}
+
+.access-message.error,
+#auth-message.error {
+    color: #c71919;
+}
+
+.access-message.success,
+#auth-message.success {
+    color: #16743c;
+}
+
+/* =========================
+   AUTHENTICATION
+   ========================= */
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.auth-tab {
+    flex: 1;
+    background: white;
+    border: 2px solid var(--black);
+    padding: 12px;
+    font-weight: 900;
+    transition: background 0.2s;
+}
+
+.auth-tab.active {
+    background: var(--blue);
+    color: white;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.auth-card input,
+.mobile-passkey {
+    background: white;
+    border: 2px solid var(--black);
+    border-radius: 3px;
+    padding: 13px;
+    font-size: 16px;
+    min-width: 0;
+}
+
+.auth-card input:focus,
+.mobile-passkey:focus {
+    border-color: var(--blue);
+}
+
+.auth-card form .primary-btn {
+    margin-top: 10px;
+}
+
+/* =========================
+   BYTE MASCOT
+   ========================= */
+
+.byte-container {
+    position: absolute;
+    bottom: 55px;
+    right: 15px;
+    z-index: 5;
+}
+
+#byte-image {
+    width: 115px;
+    height: auto;
+    cursor: pointer;
+}
+
+.byte-speech {
+    background: white;
+    border: 2px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+    padding: 10px;
+    max-width: 180px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.entry-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid white;
+    padding-top: 15px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+.access-card.shake {
+    animation: shake 0.25s ease;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .entry-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 30px 25px;
+        min-height: auto;
+        border-bottom: 3px solid var(--black);
+    }
+
+    .brand-panel::after {
+        display: none;
+    }
+
+    .logo {
+        font-size: 75px;
+        letter-spacing: -5px;
+    }
+
+    .tagline {
+        font-size: 20px;
+    }
+
+    .brand-divider {
+        margin: 20px 0;
+        width: 45px;
+        height: 5px;
+    }
+
+    .player-heading h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .player-heading h1 br {
+        display: none;
+    }
+
+    .player-heading h1 br::after {
+        content: " ";
+    }
+
+    #player-prompt {
+        font-size: 20px;
+        margin-top: 8px;
+    }
+
+    .brand-description {
+        font-size: 11px;
+        margin-top: 15px;
+        letter-spacing: 1px;
+    }
+
+    .entry-panel {
+        padding: 15px 20px;
+        min-height: auto;
+    }
+
+    /* MOBILE NAVIGATION */
+
+    .entry-nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .entry-nav a {
+        font-size: 11px;
+    }
+
+    /* MOBILE CONTENT */
+
+    .entry-content {
+        padding: 30px 0 40px;
+    }
+
+    .access-card {
+        padding: 22px 16px;
+        border-radius: 12px;
+        box-shadow: 6px 6px 0 var(--black);
+    }
+
+    .card-header h2 {
+        font-size: 25px;
+    }
+
+    .lock-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .sequence-area h3 {
+        font-size: 18px;
+    }
+
+    .sequence-slots {
+        gap: 7px;
+    }
+
+    .sequence-slot {
+        width: 42px;
+        height: 48px;
+        font-size: 17px;
+    }
+
+    .sequence-instructions {
+        gap: 12px;
+    }
+
+    .instruction + .instruction {
+        padding-left: 12px;
+    }
+
+    .instruction strong,
+    .instruction p {
+        font-size: 10px;
+    }
+
+    .device-icon {
+        font-size: 22px;
+    }
+
+    .primary-btn {
+        font-size: 15px;
+    }
+
+    /* MOBILE BYTE */
+
+    .byte-container {
+        position: relative;
+        align-self: flex-end;
+        bottom: auto;
+        right: auto;
+    }
+
+    #byte-image {
+        width: 75px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
