@@ -1,0 +1,14 @@
+# Do not publish repository metadata, credentials, or build configuration.
+.git/
+.github/
+.wrangler/
+node_modules/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+README.md
