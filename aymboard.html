@@ -10,12 +10,13 @@
     <link rel="stylesheet" href="friends.css">
     <link rel="stylesheet" href="mobile.css">
     <link rel="stylesheet" href="bounties.css">
+    <link rel="stylesheet" href="aymboard-refresh.css">
 </head>
 <body>
 
 <header class="topbar">
-    <a class="logo" href="aymboard.html">
-        aym<span class="logo-dot"></span>
+    <a class="logo" href="aymboard.html" aria-label="Aym home">
+        <span class="brand-target" aria-hidden="true"></span>aym<span class="logo-dot"></span>
     </a>
 </header>
 
@@ -142,10 +143,22 @@
 
     <!-- CENTER GRID -->
 
-    <section class="center-grid">
+    <section class="feed-shell" aria-label="Aym feed">
+        <div class="feed-intro">
+            <div class="intro-copy">
+                <h1>Social unlocked<span>.</span></h1>
+                <button type="button" class="intro-compose" id="intro-compose">+ New Aym</button>
+            </div>
+            <div class="intro-target" aria-hidden="true"><i></i><b></b></div>
+        </div>
+        <div class="feed-heading">
+            <h2>Discover Ayms</h2>
+        </div>
+        <div class="center-grid">
 
-        <article class="aym-post">
+        <article class="aym-post starter-post starter-welcome">
             <h3>@username</h3>
+            <img class="starter-image" src="assets/dashboard/byte-welcome.webp" alt="Byte waving hello" width="640" height="640">
             <p>Welcome to Aym!</p>
 
             <div class="post-actions">
@@ -161,8 +174,9 @@
             </div>
         </article>
 
-        <article class="aym-post">
+        <article class="aym-post starter-post starter-love">
             <h3>@byte</h3>
+            <img class="starter-image" src="assets/dashboard/byte-love.webp" alt="Byte holding a pink heart" width="640" height="640">
             <p>Social unlocked.</p>
 
             <div class="post-actions">
@@ -178,8 +192,9 @@
             </div>
         </article>
 
-        <article class="aym-post">
+        <article class="aym-post starter-post starter-lab">
             <h3>@byte</h3>
+            <img class="starter-image" src="assets/dashboard/byte-lab.webp" alt="Aym Laboratories' Byte expression sheet" width="768" height="576" loading="lazy">
             <p>Welcome to Aym Laboratories! 🦈</p>
 
             <div class="post-actions">
@@ -195,16 +210,11 @@
             </div>
         </article>
 
+        </div>
     </section>
 
     <!-- RIGHT GRID -->
-
     <aside class="right-grid">
-
-       
-<!-- RIGHT GRID -->
-
-<aside class="right-grid">
 
     <!-- AYM SHUFFLE -->
 
@@ -307,19 +317,17 @@
 
     </section>
 
-</aside>
-
     </aside>
 
 </main>
 
 <!-- NAVIGATION -->
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
 
     <div class="nav-links">
 
-        <a href="aymboard.html">Home</a>
+        <a href="aymboard.html" aria-current="page">Home</a>
         <a href="groups.html">Groups</a>
         <a href="shop.html">Shop</a>
         <a href="profile.html?me=1">Profile</a>
@@ -435,3 +443,4 @@
 <script src="bounties.js" defer></script>
 </body>
 </html>
+

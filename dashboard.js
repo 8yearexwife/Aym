@@ -35,6 +35,13 @@ aymButton.addEventListener("click", function (event) {
 });
 
 
+// A direct composer shortcut, independent of the mobile navigation toggle.
+document.getElementById("intro-compose")?.addEventListener("click", () => {
+    navbar.classList.remove("active");
+    aymButton.setAttribute("aria-expanded", "false");
+    if (!composer.open) composer.showModal();
+});
+
 cancelPost.addEventListener("click", function () {
     composer.close();
 });
