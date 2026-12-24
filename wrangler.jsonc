@@ -1,0 +1,9 @@
+{
+  "name": "aym",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./"
+  },
+  "preview_urls": true,
+  "previews": {}
+}
